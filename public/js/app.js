@@ -95,9 +95,7 @@ function renderFooter() {
   for (const item of footerItems) {
     const link = document.createElement("a");
     link.href = item.href;
-    link.className = "footer-icon-link";
     link.setAttribute("aria-label", item.label);
-    link.title = item.label;
     link.innerHTML = item.svg;
     if (item.href.startsWith("http")) {
       link.target = "_blank";
@@ -179,13 +177,11 @@ async function navigateSmoothly(href, direction = 1) {
 }
 
 function renderPageIndicator() {
-  for (const el of document.querySelectorAll(".page-nav-btn")) {
+  for (const el of document.querySelectorAll(".carousel-dots, .page-nav-btn")) {
     el.remove();
   }
 
-  if (document.body.classList.contains("home-body") || document.body.classList.contains("detail-page")) {
-    return;
-  }
+  if (document.body.classList.contains("home-body")) return;
   const currentIndex = getCurrentNavIndex();
   if (currentIndex === -1) return;
 
