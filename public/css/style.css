@@ -1,0 +1,394 @@
+/* ==========================================================================
+   PortfolioChannel — Design System & Foundational Styles
+   Philosophy: Content is the design. Warm, quiet, editorial, left-aligned.
+   ========================================================================== */
+
+/* 1. Design Tokens (CSS Custom Properties)
+   Defining colors, fonts, and spacing in one place keeps the whole site
+   consistent and easy to adjust later. */
+:root {
+  /* Colors */
+  --bg-page: #faf8f5;        /* Warm off-white background */
+  --bg-subtle: #f2efe9;      /* Slightly darker warm surface for hover/code */
+  --text-primary: #1a1a1a;   /* Near-black for comfortable reading */
+  --text-secondary: #5c5a55; /* Muted grey-brown for metadata and captions */
+  --border-subtle: #e2dfd7;  /* Minimal 1px hairline border */
+
+  /* Typography (Plain system fonts only) */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+
+  /* Type Sizes */
+  --text-xs: 0.8125rem;  /* 13px */
+  --text-sm: 0.9375rem;  /* 15px */
+  --text-base: 1.0625rem;/* 17px — comfortable editorial body size */
+  --text-lg: 1.25rem;    /* 20px */
+  --text-xl: 1.625rem;   /* 26px */
+
+  /* Spacing Scale (multiples of 4px/8px for visual rhythm) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 1rem;     /* 16px */
+  --space-4: 1.5rem;   /* 24px */
+  --space-5: 2.5rem;   /* 40px */
+  --space-6: 4rem;     /* 64px */
+
+  /* Layout */
+  --max-width: 42rem;  /* ~672px: optimal line length (60–75 characters) */
+}
+
+/* 2. Base Reset
+   Makes sizing predictable and removes inconsistent browser defaults. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  text-align: left;
+}
+
+/* 3. Accessibility Helpers
+   Skip link lets keyboard users jump straight to the main content. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background-color: var(--text-primary);
+  color: var(--bg-page);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: var(--space-3);
+  top: var(--space-3);
+}
+
+:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+/* 4. Page Container
+   Left-aligned editorial column with generous breathing room. */
+.page-container {
+  width: 100%;
+  max-width: var(--max-width);
+  padding: var(--space-4) var(--space-3);
+}
+
+/* 5. Typography
+   Clear hierarchy using size, weight, and spacing instead of color or effects. */
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-2);
+}
+
+h2 {
+  font-size: var(--text-lg);
+  margin-top: var(--space-5);
+}
+
+h3 {
+  font-size: var(--text-base);
+  margin-top: var(--space-4);
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+}
+
+.muted {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: var(--space-5) 0;
+}
+
+/* 6. Shared Header & Text-Based Navigation */
+.site-header {
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.site-title {
+  display: inline-block;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  margin-bottom: var(--space-2);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--text-primary);
+  border-bottom-color: var(--text-primary);
+}
+
+/* 7. Links & Buttons
+   Plain, readable text links and minimal bordered buttons. */
+a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-subtle);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: var(--text-primary);
+}
+
+.button {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--text-primary);
+  background-color: transparent;
+  border: 1px solid var(--text-primary);
+  padding: var(--space-2) var(--space-3);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--text-primary);
+  color: var(--bg-page);
+}
+
+.button-subtle {
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.button-subtle:hover {
+  border-color: var(--text-primary);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+/* 8. Editorial Lists & Journal Sections
+   Simple, card-free lists for projects, writing, notes, and exploration. */
+.section {
+  margin-top: var(--space-5);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.section-heading h2 {
+  margin: 0;
+}
+
+.section-more {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entry-item {
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.entry-item:last-child {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.entry-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.entry-title {
+  font-weight: 500;
+}
+
+.entry-meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.entry-summary {
+  margin-top: var(--space-1);
+  margin-bottom: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+/* 9. Detail Page & Optional Media
+   Used by project detail and article detail templates. */
+.back-link {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.detail-header {
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.detail-meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin-top: var(--space-2);
+}
+
+.detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.detail-section {
+  margin-top: var(--space-4);
+}
+
+.detail-section h2 {
+  margin-top: 0;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-base);
+}
+
+.project-figure {
+  margin: var(--space-4) 0;
+}
+
+.project-figure img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border-subtle);
+}
+
+.project-figure figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+/* Long-form article reading comfort */
+.article-body {
+  margin-top: var(--space-4);
+}
+
+.article-body h2 {
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.article-body p {
+  margin-bottom: var(--space-4);
+}
+
+/* 10. Shared Footer */
+.site-footer {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* 11. Responsive Rules (Desktop & Larger Screens)
+   Mobile styles come first above; here we add generous left margin,
+   wider vertical spacing, and horizontal date/title alignment. */
+@media (min-width: 768px) {
+  .page-container {
+    margin-left: clamp(2rem, 8vw, 6.5rem);
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .entry-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-4);
+  }
+
+  .entry-meta {
+    flex-shrink: 0;
+  }
+}

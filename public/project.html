@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project — PortfolioChannel</title>
+  <meta name="description" content="Project story, decisions, and lessons learned.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="page-container">
+    <header id="site-header" class="site-header"></header>
+
+    <main id="main-content">
+      <a class="back-link" href="/projects">Back to all projects</a>
+
+      <!-- Reusable container populated by /js/projects.js based on ?slug=... -->
+      <article id="project-detail">
+        <p class="muted">Loading project...</p>
+      </article>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+  </div>
+
+  <script src="/js/app.js" defer></script>
+  <script src="/js/projects.js" defer></script>
+</body>
+</html>

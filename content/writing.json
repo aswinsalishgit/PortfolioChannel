@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Software as a Notebook",
+    "slug": "software-as-a-notebook",
+    "date": "2026-11-18",
+    "category": "Craft",
+    "publicationStatus": "published",
+    "content": "Most personal websites are built like storefronts. They try to convince a stranger in five seconds that you are impressive, busy, and available for hire.\n\nA notebook works differently. You open it to think, to keep a record of what you noticed, and to leave breadcrumbs for your future self.\n\n## Why Simplicity Holds Up\n\nWhen you strip away templates, animations, and frameworks, what remains is the writing and the structure of your thoughts. Plain HTML and CSS age gracefully because they depend on the web itself rather than a trend.\n\n## Writing for Future Readers\n\nEvery project has a story behind the code: why it started, what broke halfway through, and what you would change next time. Recording those details honestly is more useful than a polished screenshot."
+  },
+  {
+    "title": "Learning in Small Stages",
+    "slug": "learning-in-small-stages",
+    "date": "2026-10-04",
+    "category": "Learning",
+    "publicationStatus": "published",
+    "content": "Trying to build an entire system in one sitting usually leads to confusion. You end up staring at ten broken files without knowing which assumption failed.\n\nBuilding in small, verified stages changes the pace. First you check the layout. Then you separate the data. Only after the foundation is steady do you add persistence and authentication.\n\n## Understanding Before Moving On\n\nThe goal is not just to have a working website, but to know why every file exists and what each function is doing."
+  },
+  {
+    "title": "Why Narrative Helps Debugging",
+    "slug": "why-narrative-helps-debugging",
+    "date": "2026-08-22",
+    "category": "Engineering",
+    "publicationStatus": "published",
+    "content": "Debugging is mostly storytelling in reverse. Something unexpected happened at the end of a request, and your job is to reconstruct the sequence of events that led there.\n\nWhen you treat a bug like a story—who triggered it, what state changed, and where the assumption broke—the problem becomes much easier to trace."
+  },
+  {
+    "title": "Unpublished Essay Draft",
+    "slug": "unpublished-essay-draft",
+    "date": "2026-12-01",
+    "category": "Drafts",
+    "publicationStatus": "draft",
+    "content": "This draft article should never appear on the public writing page or archive."
+  }
+]

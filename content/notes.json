@@ -1,0 +1,34 @@
+[
+  {
+    "id": "note-1",
+    "date": "2026-11-29",
+    "topic": "Craft",
+    "text": "Good software feels like a well-edited paragraph: nothing extra left in, nothing essential left out.",
+    "pinned": true,
+    "visibility": "public"
+  },
+  {
+    "id": "note-2",
+    "date": "2026-11-12",
+    "topic": "Reading",
+    "text": "Re-reading essays on hypertext and small personal websites from the early web.",
+    "pinned": false,
+    "visibility": "public"
+  },
+  {
+    "id": "note-3",
+    "date": "2026-10-19",
+    "topic": "Practice",
+    "text": "Writing HTML by hand slows you down just enough to notice when a section has no reason to exist.",
+    "pinned": false,
+    "visibility": "public"
+  },
+  {
+    "id": "note-4",
+    "date": "2026-12-01",
+    "topic": "Private",
+    "text": "Private reminder that should not appear on the public notes page.",
+    "pinned": false,
+    "visibility": "private"
+  }
+]

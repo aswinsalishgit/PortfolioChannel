@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aswin Salish — PortfolioChannel</title>
+  <meta name="description" content="Aswin Salish: storyteller, engineer, and personal archive.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Keyboard accessibility: lets users jump past navigation directly to content -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="page-container">
+    <!-- Shared header and text navigation populated by /js/app.js -->
+    <header id="site-header" class="site-header"></header>
+
+    <main id="main-content">
+      <!-- Opening: Name, identity, and short personal introduction -->
+      <section aria-labelledby="intro-heading">
+        <h1 id="intro-heading">Aswin Salish</h1>
+        <p id="home-tagline">
+          I am a storyteller who accidentally became an engineer, and an
+          engineer who hasn't stopped thinking like a storyteller.
+        </p>
+        <p id="home-intro" class="muted">
+          This is a quiet archive of things I am building, writing, and still
+          figuring out.
+        </p>
+      </section>
+
+      <!-- Selected Projects -->
+      <section class="section" aria-labelledby="projects-heading">
+        <div class="section-heading">
+          <h2 id="projects-heading">Selected Projects</h2>
+          <a class="section-more" href="/projects">All projects</a>
+        </div>
+        <ul id="home-projects" class="entry-list">
+          <li class="entry-item">
+            <div class="entry-row">
+              <a class="entry-title" href="/project?slug=portfolio-channel">PortfolioChannel</a>
+              <span class="entry-meta">2026 · Active</span>
+            </div>
+            <p class="entry-summary">
+              A personal archive and lightweight publishing system built with plain HTML, CSS, and JavaScript.
+            </p>
+          </li>
+          <li class="entry-item">
+            <div class="entry-row">
+              <a class="entry-title" href="/project?slug=field-notes-reader">Field Notes Reader</a>
+              <span class="entry-meta">2025 · Completed</span>
+            </div>
+            <p class="entry-summary">
+              A distraction-free reading tool for long-form essays and personal research notes.
+            </p>
+          </li>
+          <li class="entry-item">
+            <div class="entry-row">
+              <a class="entry-title" href="/project?slug=quiet-ledger">Quiet Ledger</a>
+              <span class="entry-meta">2024 · Unfinished</span>
+            </div>
+            <p class="entry-summary">
+              An experiment in plain-text personal bookkeeping that taught me where simplicity stops helping.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Recent Writing -->
+      <section class="section" aria-labelledby="writing-heading">
+        <div class="section-heading">
+          <h2 id="writing-heading">Recent Writing</h2>
+          <a class="section-more" href="/writing">All writing</a>
+        </div>
+        <ul id="home-writing" class="entry-list">
+          <li class="entry-item">
+            <div class="entry-row">
+              <a class="entry-title" href="/article?slug=software-as-a-notebook">Software as a Notebook</a>
+              <time class="entry-meta" datetime="2026-11-18">2026-11-18</time>
+            </div>
+          </li>
+          <li class="entry-item">
+            <div class="entry-row">
+              <a class="entry-title" href="/article?slug=learning-in-small-stages">Learning in Small Stages</a>
+              <time class="entry-meta" datetime="2026-10-04">2026-10-04</time>
+            </div>
+          </li>
+          <li class="entry-item">
+            <div class="entry-row">
+              <a class="entry-title" href="/article?slug=why-narrative-helps-debugging">Why Narrative Helps Debugging</a>
+              <time class="entry-meta" datetime="2026-08-22">2026-08-22</time>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Recent Notes -->
+      <section class="section" aria-labelledby="notes-heading">
+        <div class="section-heading">
+          <h2 id="notes-heading">Recent Notes</h2>
+          <a class="section-more" href="/notes">All notes</a>
+        </div>
+        <ul id="home-notes" class="entry-list">
+          <li class="entry-item">
+            <div class="entry-row">
+              <span class="entry-title">Craft</span>
+              <time class="entry-meta" datetime="2026-11-29">2026-11-29</time>
+            </div>
+            <p class="entry-summary">
+              Good software feels like a well-edited paragraph: nothing extra left in, nothing essential left out.
+            </p>
+          </li>
+          <li class="entry-item">
+            <div class="entry-row">
+              <span class="entry-title">Reading</span>
+              <time class="entry-meta" datetime="2026-11-12">2026-11-12</time>
+            </div>
+            <p class="entry-summary">
+              Re-reading essays on hypertext and small personal websites from the early web.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Currently Exploring -->
+      <section class="section" aria-labelledby="currently-heading">
+        <h2 id="currently-heading">Currently Exploring</h2>
+        <ul id="home-currently" class="entry-list">
+          <li class="entry-item">
+            <p class="entry-summary">
+              Building web software without frameworks, focusing on semantic HTML and CSS fundamentals.
+            </p>
+          </li>
+          <li class="entry-item">
+            <p class="entry-summary">
+              How personal archives age over years instead of months.
+            </p>
+          </li>
+          <li class="entry-item">
+            <p class="entry-summary">
+              Writing clearer technical explanations for non-technical readers.
+            </p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Shared minimal footer populated by /js/app.js -->
+    <footer id="site-footer" class="site-footer"></footer>
+  </div>
+
+  <script src="/js/app.js" defer></script>
+  <script src="/js/home.js" defer></script>
+</body>
+</html>

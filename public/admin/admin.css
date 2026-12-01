@@ -1,0 +1,296 @@
+/* ==========================================================================
+   PortfolioChannel — Admin Interface Styles
+   Completely separate from the public stylesheet, sharing the same quiet,
+   warm off-white aesthetic optimized for distraction-free editing.
+   ========================================================================== */
+
+:root {
+  --bg-page: #faf8f5;
+  --bg-input: #ffffff;
+  --bg-subtle: #f2efe9;
+  --text-primary: #1a1a1a;
+  --text-secondary: #5c5a55;
+  --border-subtle: #e2dfd7;
+  --border-focus: #1a1a1a;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --max-width: 46rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.admin-container {
+  width: 100%;
+  max-width: var(--max-width);
+  padding: var(--space-4) var(--space-3);
+}
+
+/* Header & Navigation */
+.admin-header {
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.admin-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.admin-brand {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-button {
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: 2px 0;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.nav-button:hover,
+.nav-button[aria-current="page"] {
+  color: var(--text-primary);
+  border-bottom-color: var(--text-primary);
+}
+
+/* Typography & Utility */
+h1, h2, h3 {
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.125rem; margin-top: var(--space-4); }
+
+.muted {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.status-banner {
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-subtle);
+  font-size: 0.875rem;
+}
+
+/* Buttons & Actions */
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 0.875rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--text-primary);
+  background-color: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background-color: var(--text-primary);
+  color: var(--bg-page);
+}
+
+.btn-primary {
+  background-color: var(--text-primary);
+  color: var(--bg-page);
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+}
+
+.btn-subtle {
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.btn-subtle:hover {
+  border-color: var(--text-primary);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+/* Plain Lists */
+.admin-list {
+  list-style: none;
+  margin: 0 0 var(--space-4) 0;
+  padding: 0;
+}
+
+.admin-list-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.admin-list-item:last-child {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.list-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--border-subtle);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.list-link-btn:hover {
+  text-decoration-color: var(--text-primary);
+}
+
+/* Forms & Inputs */
+.editor-form {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.field {
+  margin-bottom: var(--space-3);
+}
+
+.field label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: var(--space-1);
+}
+
+.field input[type="text"],
+.field input[type="password"],
+.field input[type="email"],
+.field input[type="url"],
+.field input[type="number"],
+.field input[type="date"],
+.field select,
+.field textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+}
+
+.field textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+
+.field textarea.tall {
+  min-height: 14rem;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--border-focus);
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: 0.9375rem;
+}
+
+/* Preview Box */
+.preview-box {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-page);
+}
+
+.preview-box img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border-subtle);
+  margin-top: var(--space-2);
+}
+
+/* Desktop Responsive Rules */
+@media (min-width: 768px) {
+  .admin-container {
+    margin-left: clamp(2rem, 8vw, 6.5rem);
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .admin-list-item {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+}

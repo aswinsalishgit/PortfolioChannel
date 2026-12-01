@@ -1,0 +1,11 @@
+# Environment secrets (never commit these)
+.env
+.env.local
+.env.*.local
+
+# Vercel local state
+.vercel
+
+# OS and editor files
+.DS_Store
+Thumbs.db

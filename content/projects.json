@@ -1,0 +1,97 @@
+[
+  {
+    "title": "PortfolioChannel",
+    "slug": "portfolio-channel",
+    "shortDescription": "A personal archive and lightweight publishing system built with plain HTML, CSS, and JavaScript.",
+    "year": 2026,
+    "status": "Active",
+    "featured": true,
+    "publicationStatus": "published",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "Vanilla JavaScript",
+      "Vercel Serverless"
+    ],
+    "githubUrl": "https://github.com/aswinsalishgit/PortfolioChannel",
+    "liveUrl": "",
+    "images": [],
+    "story": "I wanted a home on the web that felt like a quiet notebook rather than a sales brochure. Most portfolio templates push you toward big hero banners and feature grids, which hide the actual thinking behind the work.",
+    "problem": "Conventional developer portfolios age quickly, rely on heavy build pipelines, and make it hard to publish honest reflections without editing source code every time.",
+    "approach": "Keep the frontend as plain HTML, CSS, and Vanilla JavaScript, store content as structured JSON in GitHub, and use minimal serverless functions only for secure publishing.",
+    "decisions": "Chose system fonts and a left-aligned 42rem column over custom typography and multi-column grids. Decided to store content in JSON rather than setting up an external database.",
+    "challenges": "Balancing a simple static frontend with a secure admin workflow that never exposes drafts or GitHub credentials.",
+    "lessonsLearned": "Constraints make design decisions easier. Removing icons, animations, and cards forced every heading and sentence to earn its place.",
+    "whatIdDoDifferently": "Start with the JSON schema even earlier so every page shares the exact same content shape from day one."
+  },
+  {
+    "title": "Field Notes Reader",
+    "slug": "field-notes-reader",
+    "shortDescription": "A distraction-free reading tool for long-form essays and personal research notes.",
+    "year": 2025,
+    "status": "Completed",
+    "featured": true,
+    "publicationStatus": "published",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "LocalStorage"
+    ],
+    "githubUrl": "https://github.com/aswinsalishgit",
+    "liveUrl": "",
+    "images": [],
+    "story": "Built after realizing I saved dozens of long articles each month but rarely finished them because browser tabs felt noisy and cluttered.",
+    "problem": "Reading long essays in a standard browser mixes focused reading with notifications, sidebars, and inconsistent typography.",
+    "approach": "Created a single-column offline reader that strips styling down to warm paper tones, generous margins, and keyboard navigation.",
+    "decisions": "Left out social sharing, highlights syncing, and user accounts so the tool could run completely offline.",
+    "challenges": "Handling messy HTML from different blogs without pulling in a large sanitization library.",
+    "lessonsLearned": "A small tool that solves one personal irritation well is more rewarding than a feature-packed app nobody opens.",
+    "whatIdDoDifferently": "Add clean print stylesheets earlier so essays can also be exported as readable PDFs."
+  },
+  {
+    "title": "Quiet Ledger",
+    "slug": "quiet-ledger",
+    "shortDescription": "An experiment in plain-text personal bookkeeping that taught me where simplicity stops helping.",
+    "year": 2024,
+    "status": "Unfinished",
+    "featured": false,
+    "publicationStatus": "published",
+    "technologies": [
+      "JavaScript",
+      "JSON"
+    ],
+    "githubUrl": "",
+    "liveUrl": "",
+    "images": [],
+    "story": "An attempt to track monthly expenses using a single plain-text file and a tiny parser.",
+    "problem": "Spreadsheet templates felt too rigid, while commercial budgeting apps felt too loud.",
+    "approach": "Designed a line-by-line text format where each entry was a date, amount, and short note.",
+    "decisions": "Avoided categories and recurring rules in the first version to keep the syntax minimal.",
+    "challenges": "Once irregular refunds and split expenses appeared, plain-text parsing became fragile and annoying to maintain.",
+    "lessonsLearned": "Simplicity works best when it matches the real complexity of the problem. Some domains genuinely need structured tables.",
+    "whatIdDoDifferently": "Test edge cases like refunds and currency rounding before committing to a custom text format."
+  },
+  {
+    "title": "Unpublished Draft Experiment",
+    "slug": "unpublished-draft-experiment",
+    "shortDescription": "This draft project should never appear on the public projects page.",
+    "year": 2026,
+    "status": "Active",
+    "featured": false,
+    "publicationStatus": "draft",
+    "technologies": [
+      "HTML"
+    ],
+    "githubUrl": "",
+    "liveUrl": "",
+    "images": [],
+    "story": "Work in progress.",
+    "problem": "Testing draft filtering.",
+    "approach": "Verify drafts stay hidden.",
+    "decisions": "",
+    "challenges": "",
+    "lessonsLearned": "",
+    "whatIdDoDifferently": ""
+  }
+]

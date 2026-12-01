@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — PortfolioChannel</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <div class="admin-container">
+
+    <!-- 1. LOGIN VIEW (UI-only in Stage 5) -->
+    <section id="login-view" aria-labelledby="login-heading">
+      <h1 id="login-heading">PortfolioChannel Admin</h1>
+      <p class="muted">
+        Private workspace. Sign in to manage content.
+      </p>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <!-- 2. ADMIN WORKSPACE (Hidden until signed in) -->
+    <div id="admin-view" hidden>
+      <header class="admin-header">
+        <div class="admin-top-row">
+          <span class="admin-brand">PortfolioChannel Admin</span>
+          <div>
+            <a class="muted" href="/" target="_blank" rel="noopener noreferrer">View site</a>
+            &nbsp;·&nbsp;
+            <button id="logout-btn" class="nav-button" type="button">Log out</button>
+          </div>
+        </div>
+
+        <nav aria-label="Admin sections">
+          <ul class="admin-nav">
+            <li><button class="nav-button" type="button" data-view="dashboard" aria-current="page">Dashboard</button></li>
+            <li><button class="nav-button" type="button" data-view="projects">Projects</button></li>
+            <li><button class="nav-button" type="button" data-view="writing">Writing</button></li>
+            <li><button class="nav-button" type="button" data-view="notes">Notes</button></li>
+            <li><button class="nav-button" type="button" data-view="settings">Settings</button></li>
+          </ul>
+        </nav>
+      </header>
+
+      <div id="status-banner" class="status-banner" role="status" hidden></div>
+
+      <main>
+        <!-- DASHBOARD -->
+        <section id="view-dashboard" data-panel="dashboard">
+          <h1>Dashboard</h1>
+          <div class="actions-row">
+            <button id="quick-new-project" class="btn btn-primary" type="button">New project</button>
+            <button id="quick-new-article" class="btn" type="button">New article</button>
+            <button id="quick-new-note" class="btn" type="button">New note</button>
+          </div>
+
+          <h2>Drafts</h2>
+          <ul id="dashboard-drafts" class="admin-list"></ul>
+
+          <h2>Published &amp; Recently Edited</h2>
+          <ul id="dashboard-published" class="admin-list"></ul>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="view-projects" data-panel="projects" hidden>
+          <h1>Projects</h1>
+          <div class="actions-row">
+            <button id="new-project-btn" class="btn btn-primary" type="button">New project</button>
+          </div>
+          <ul id="admin-projects-list" class="admin-list"></ul>
+
+          <form id="project-form" class="editor-form">
+            <h2 id="project-form-heading">Edit Project</h2>
+            <input id="project-id" type="hidden">
+
+            <div class="field">
+              <label for="project-title">Title</label>
+              <input id="project-title" type="text" required>
+            </div>
+            <div class="field">
+              <label for="project-slug">Slug</label>
+              <input id="project-slug" type="text" required>
+            </div>
+            <div class="field">
+              <label for="project-short">Short description</label>
+              <input id="project-short" type="text">
+            </div>
+            <div class="field">
+              <label for="project-year">Year</label>
+              <input id="project-year" type="number" min="2000" max="2100">
+            </div>
+            <div class="field">
+              <label for="project-status">Status</label>
+              <select id="project-status">
+                <option value="Active">Active</option>
+                <option value="Completed">Completed</option>
+                <option value="Unfinished">Unfinished</option>
+              </select>
+            </div>
+            <label class="checkbox-field">
+              <input id="project-featured" type="checkbox">
+              Featured on homepage
+            </label>
+            <div class="field">
+              <label for="project-tech">Technologies (comma-separated)</label>
+              <input id="project-tech" type="text" placeholder="HTML, CSS, JavaScript">
+            </div>
+            <div class="field">
+              <label for="project-github">GitHub link</label>
+              <input id="project-github" type="url">
+            </div>
+            <div class="field">
+              <label for="project-live">Live demo link</label>
+              <input id="project-live" type="url">
+            </div>
+            <div class="field">
+              <label for="project-image">Upload image (preview only in Stage 5)</label>
+              <input id="project-image" type="file" accept="image/png,image/jpeg,image/webp">
+            </div>
+            <div class="field">
+              <label for="project-story">Project story</label>
+              <textarea id="project-story"></textarea>
+            </div>
+            <div class="field">
+              <label for="project-problem">Problem</label>
+              <textarea id="project-problem"></textarea>
+            </div>
+            <div class="field">
+              <label for="project-approach">Approach</label>
+              <textarea id="project-approach"></textarea>
+            </div>
+            <div class="field">
+              <label for="project-decisions">Important decisions</label>
+              <textarea id="project-decisions"></textarea>
+            </div>
+            <div class="field">
+              <label for="project-challenges">Challenges</label>
+              <textarea id="project-challenges"></textarea>
+            </div>
+            <div class="field">
+              <label for="project-lessons">Lessons learned</label>
+              <textarea id="project-lessons"></textarea>
+            </div>
+            <div class="field">
+              <label for="project-differently">What I would do differently</label>
+              <textarea id="project-differently"></textarea>
+            </div>
+
+            <div class="actions-row">
+              <button id="project-save-draft" class="btn" type="button">Save draft</button>
+              <button id="project-publish" class="btn btn-primary" type="button">Publish</button>
+              <button id="project-preview" class="btn btn-subtle" type="button">Preview</button>
+              <button id="project-delete" class="btn btn-subtle" type="button">Delete</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- WRITING -->
+        <section id="view-writing" data-panel="writing" hidden>
+          <h1>Writing</h1>
+          <div class="actions-row">
+            <button id="new-article-btn" class="btn btn-primary" type="button">New article</button>
+          </div>
+          <ul id="admin-writing-list" class="admin-list"></ul>
+
+          <form id="writing-form" class="editor-form">
+            <h2 id="writing-form-heading">Edit Article</h2>
+            <input id="article-id" type="hidden">
+
+            <div class="field">
+              <label for="article-title">Title</label>
+              <input id="article-title" type="text" required>
+            </div>
+            <div class="field">
+              <label for="article-slug">Slug</label>
+              <input id="article-slug" type="text" required>
+            </div>
+            <div class="field">
+              <label for="article-date">Date</label>
+              <input id="article-date" type="date">
+            </div>
+            <div class="field">
+              <label for="article-category">Category</label>
+              <input id="article-category" type="text">
+            </div>
+            <div class="field">
+              <label for="article-content">Content (use blank lines between paragraphs; ## for headings)</label>
+              <textarea id="article-content" class="tall"></textarea>
+            </div>
+
+            <div class="actions-row">
+              <button id="article-save-draft" class="btn" type="button">Save draft</button>
+              <button id="article-publish" class="btn btn-primary" type="button">Publish</button>
+              <button id="article-preview" class="btn btn-subtle" type="button">Preview</button>
+              <button id="article-delete" class="btn btn-subtle" type="button">Delete</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- NOTES -->
+        <section id="view-notes" data-panel="notes" hidden>
+          <h1>Notes</h1>
+          <div class="actions-row">
+            <button id="new-note-btn" class="btn btn-primary" type="button">New note</button>
+          </div>
+          <ul id="admin-notes-list" class="admin-list"></ul>
+
+          <form id="note-form" class="editor-form">
+            <h2 id="note-form-heading">Edit Note</h2>
+            <input id="note-id" type="hidden">
+
+            <div class="field">
+              <label for="note-topic">Topic</label>
+              <input id="note-topic" type="text" required>
+            </div>
+            <div class="field">
+              <label for="note-date">Date</label>
+              <input id="note-date" type="date">
+            </div>
+            <div class="field">
+              <label for="note-visibility">Visibility</label>
+              <select id="note-visibility">
+                <option value="public">Public</option>
+                <option value="private">Private (draft)</option>
+              </select>
+            </div>
+            <label class="checkbox-field">
+              <input id="note-pinned" type="checkbox">
+              Pin to top of Notes
+            </label>
+            <div class="field">
+              <label for="note-text">Note text</label>
+              <textarea id="note-text"></textarea>
+            </div>
+
+            <div class="actions-row">
+              <button id="note-save-draft" class="btn" type="button">Save draft</button>
+              <button id="note-publish" class="btn btn-primary" type="button">Publish</button>
+              <button id="note-preview" class="btn btn-subtle" type="button">Preview</button>
+              <button id="note-delete" class="btn btn-subtle" type="button">Delete</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="view-settings" data-panel="settings" hidden>
+          <h1>Website Settings</h1>
+          <form id="settings-form" class="editor-form">
+            <div class="field">
+              <label for="setting-name">Name</label>
+              <input id="setting-name" type="text">
+            </div>
+            <div class="field">
+              <label for="setting-tagline">Identity statement</label>
+              <textarea id="setting-tagline"></textarea>
+            </div>
+            <div class="field">
+              <label for="setting-intro">Homepage introduction</label>
+              <textarea id="setting-intro"></textarea>
+            </div>
+            <div class="field">
+              <label for="setting-bio">Biography</label>
+              <textarea id="setting-bio"></textarea>
+            </div>
+            <div class="field">
+              <label for="setting-story">Personal story</label>
+              <textarea id="setting-story"></textarea>
+            </div>
+            <div class="field">
+              <label for="setting-interests">Interests</label>
+              <input id="setting-interests" type="text">
+            </div>
+            <div class="field">
+              <label for="setting-learning">Current learning</label>
+              <textarea id="setting-learning"></textarea>
+            </div>
+            <div class="field">
+              <label for="setting-currently">Currently exploring (one item per line)</label>
+              <textarea id="setting-currently"></textarea>
+            </div>
+            <div class="field">
+              <label for="setting-email">Contact email</label>
+              <input id="setting-email" type="email">
+            </div>
+            <div class="field">
+              <label for="setting-links">Links (one per line: Label | URL)</label>
+              <textarea id="setting-links"></textarea>
+            </div>
+
+            <div class="actions-row">
+              <button class="btn btn-primary" type="submit">Save settings</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- LIVE PREVIEW AREA -->
+        <section id="preview-panel" class="preview-box" hidden aria-labelledby="preview-heading">
+          <div class="admin-top-row">
+            <strong id="preview-heading" class="muted">Preview</strong>
+            <button id="close-preview-btn" class="nav-button" type="button">Close preview</button>
+          </div>
+          <div id="preview-content"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/admin/admin.js" defer></script>
+</body>
+</html>

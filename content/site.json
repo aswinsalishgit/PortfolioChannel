@@ -1,0 +1,21 @@
+{
+  "name": "Aswin Salish",
+  "tagline": "I am a storyteller who accidentally became an engineer, and an engineer who hasn't stopped thinking like a storyteller.",
+  "intro": "This is a quiet archive of things I am building, writing, and still figuring out.",
+  "currently": [
+    "Building web software without frameworks, focusing on semantic HTML and CSS fundamentals.",
+    "Exploring how personal archives age over years instead of months.",
+    "Writing clearer technical explanations for non-technical readers."
+  ],
+  "about": {
+    "biography": "I am Aswin Salish, a writer and software engineer building small, thoughtful tools on the web.",
+    "story": "I started with words and stories before wandering into code. Over time I realized engineering and storytelling share the same core habit: taking a messy idea and shaping it until another person can follow it effortlessly.",
+    "interests": "Personal archives, plain-text tools, editorial design, web fundamentals, and honest post-mortems.",
+    "currentLearning": "Deepening my understanding of HTML, CSS, Vanilla JavaScript, HTTP cookies, and serverless architecture.",
+    "contactEmail": "hello@example.com",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/aswinsalishgit" },
+      { "label": "PortfolioChannel Repo", "url": "https://github.com/aswinsalishgit/PortfolioChannel" }
+    ]
+  }
+}
