@@ -63,8 +63,9 @@ function renderFooter() {
   links.className = "footer-links";
 
   const footerItems = [
-    { label: "Archive", href: "/archive" },
-    { label: "GitHub", href: "https://github.com/aswinsalishgit/PortfolioChannel" }
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/aswinsalish/" },
+    { label: "GitHub", href: "https://github.com/aswinsalishgit" },
+    { label: "Email", href: "mailto:aswinpulikottil@gmail.com" }
   ];
 
   for (const item of footerItems) {
@@ -80,6 +81,21 @@ function renderFooter() {
 
   footerElement.appendChild(links);
 }
+
+const apiCache = new Map();
+
+/**
+ * Fetches and caches /api/public?type=... so page switches are instant.
+ */
+window.fetchPublicContent = async function fetchPublicContent(type) {
+  if (apiCache.has(type)) return apiCache.get(type);
+  const promise = fetch(`/api/public?type=${encodeURIComponent(type)}`).then((res) => {
+    if (!res.ok) throw new Error(`Could not load ${type}.`);
+    return res.json();
+  });
+  apiCache.set(type, promise);
+  return promise;
+};
 
 async function fetchPageHtml(href) {
   if (pageCache.has(href)) return pageCache.get(href);
@@ -187,6 +203,9 @@ function initPageIndicatorAndScrollNav() {
 
   for (const item of NAV_ITEMS) {
     fetchPageHtml(item.href).catch(() => {});
+  }
+  for (const type of ["site", "projects", "writing"]) {
+    window.fetchPublicContent(type).catch(() => {});
   }
 
   window.addEventListener("wheel", (event) => {

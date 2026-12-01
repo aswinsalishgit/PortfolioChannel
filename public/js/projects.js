@@ -11,12 +11,9 @@
  * How it works: Uses fetch() with async/await and Array.prototype.filter().
  */
 async function fetchPublishedProjects() {
-  const response = await fetch("/api/public?type=projects");
-  if (!response.ok) {
-    throw new Error("Could not load projects data.");
-  }
-
-  const allProjects = await response.json();
+  const allProjects = window.fetchPublicContent
+    ? await window.fetchPublicContent("projects")
+    : await (await fetch("/api/public?type=projects")).json();
   return allProjects.filter(
     (project) => project.publicationStatus === "published"
   );
@@ -250,8 +247,13 @@ async function renderProjectDetail() {
   }
 }
 
-// Run whichever renderer matches the current page.
-document.addEventListener("DOMContentLoaded", () => {
+function initProjectsPage() {
   renderProjectList();
   renderProjectDetail();
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initProjectsPage);
+} else {
+  initProjectsPage();
+}

@@ -10,12 +10,9 @@
  * How it works: Uses fetch() and String.prototype.localeCompare() on YYYY-MM-DD dates.
  */
 async function fetchPublishedArticles() {
-  const response = await fetch("/api/public?type=writing");
-  if (!response.ok) {
-    throw new Error("Could not load writing data.");
-  }
-
-  const articles = await response.json();
+  const articles = window.fetchPublicContent
+    ? await window.fetchPublicContent("writing")
+    : await (await fetch("/api/public?type=writing")).json();
   return articles
     .filter((article) => article.publicationStatus === "published")
     .sort((a, b) => b.date.localeCompare(a.date));
@@ -141,7 +138,13 @@ async function renderArticleDetail() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+function initWritingPage() {
   renderWritingList();
   renderArticleDetail();
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initWritingPage);
+} else {
+  initWritingPage();
+}
