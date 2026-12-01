@@ -340,22 +340,48 @@ a:hover {
   margin-top: var(--space-2);
 }
 
-/* 11. Homepage Two-Column Shell & Centered Portrait */
+/* 11. Homepage Two-Column Shell & Non-Scrollable Centered Layout */
 .home-shell {
   display: grid;
   grid-template-columns: 1fr;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.home-page-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.home-page-container .site-header {
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.home-page-container .site-footer {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+}
+
+.home-main {
+  margin: auto 0;
 }
 
 .home-figure {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0 var(--space-3) var(--space-5);
+  padding: 0 var(--space-3) var(--space-3);
 }
 
 .home-figure img {
   display: block;
-  width: 150px;
+  width: auto;
+  max-height: 26dvh;
   height: auto;
 }
 
@@ -384,14 +410,18 @@ a:hover {
 @media (min-width: 1024px) {
   .home-shell {
     grid-template-columns: minmax(0, calc(var(--max-width) + 8rem)) 1fr;
-    min-height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
     align-items: stretch;
   }
 
+  .home-page-container {
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-5);
+  }
+
   .home-figure {
-    position: sticky;
-    top: 0;
-    height: 100vh;
+    height: 100dvh;
     padding: var(--space-4);
     display: flex;
     align-items: center;
@@ -400,7 +430,7 @@ a:hover {
 
   .home-figure img {
     width: clamp(180px, 18vw, 250px);
-    max-height: 78vh;
+    max-height: 78dvh;
     object-fit: contain;
   }
 }
