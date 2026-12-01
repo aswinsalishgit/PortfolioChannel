@@ -358,7 +358,7 @@ a:hover {
 body:not(.home-body) {
   height: 100dvh;
   overflow: hidden;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
 }
 
 body:not(.home-body) main h1 {
@@ -370,7 +370,7 @@ body:not(.home-body) main h2 {
 }
 
 body:not(.home-body) .entry-summary {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 body:not(.home-body) .entry-meta {
