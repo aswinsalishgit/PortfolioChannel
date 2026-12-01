@@ -165,7 +165,7 @@ hr {
 
 .site-nav a {
   font-size: var(--text-sm);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   padding-bottom: 2px;
@@ -173,8 +173,8 @@ hr {
 
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+  color: var(--text-secondary);
+  border-bottom-color: var(--text-secondary);
 }
 
 /* 7. Links
@@ -342,6 +342,8 @@ a:hover {
 
 /* 11. Homepage Two-Page Carousel & Slide Indicator */
 .home-body {
+  overflow-x: hidden;
+  overflow-y: auto;
   overscroll-behavior-y: auto;
 }
 
@@ -350,7 +352,8 @@ a:hover {
   width: 100vw;
   height: 100dvh;
   overflow-x: auto;
-  overflow-y: hidden;
+  overflow-y: visible;
+  touch-action: pan-x pan-y;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
@@ -408,7 +411,7 @@ a:hover {
 
 /* Homepage Slide Layout & Fixed Portrait */
 .home-slide-inner {
-  height: 54dvh;
+  height: 57dvh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -424,10 +427,6 @@ a:hover {
   flex-direction: column;
   align-items: flex-end;
   gap: var(--space-3);
-}
-
-.home-inline-nav .site-nav a {
-  color: var(--text-primary);
 }
 
 .home-inline-nav .site-nav a[aria-current="page"],
@@ -484,6 +483,7 @@ a:hover {
 
   .home-carousel {
     width: calc(100vw - clamp(260px, 28vw, 420px));
+    overflow-y: hidden;
   }
 
   .home-slide {
