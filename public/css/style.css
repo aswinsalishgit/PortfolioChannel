@@ -22,11 +22,11 @@
     "Liberation Mono", monospace;
 
   /* Type Sizes */
-  --text-xs: 0.75rem;    /* 12px */
-  --text-sm: 0.875rem;   /* 14px */
-  --text-base: 0.9375rem;/* 15px */
-  --text-lg: 1.125rem;   /* 18px */
-  --text-xl: 1.375rem;   /* 22px */
+  --text-xs: 0.875rem;   /* 14px */
+  --text-sm: 1rem;       /* 16px */
+  --text-base: 1.1875rem;/* 19px — comfortable editorial body size */
+  --text-lg: 1.375rem;   /* 22px */
+  --text-xl: 1.875rem;   /* 30px */
 
   /* Spacing Scale (multiples of 4px/8px for visual rhythm) */
   --space-1: 0.25rem;  /* 4px */
@@ -340,6 +340,23 @@ a:hover {
 body:not(.home-body) {
   height: 100dvh;
   overflow: hidden;
+  font-size: 0.9375rem;
+}
+
+body:not(.home-body) main h1 {
+  font-size: 1.5rem;
+}
+
+body:not(.home-body) main h2 {
+  font-size: 1.0625rem;
+}
+
+body:not(.home-body) .entry-summary {
+  font-size: 0.875rem;
+}
+
+body:not(.home-body) .entry-meta {
+  font-size: 0.75rem;
 }
 
 body:not(.home-body) .page-container {
