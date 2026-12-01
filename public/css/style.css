@@ -165,7 +165,7 @@ hr {
 
 .site-nav a {
   font-size: var(--text-sm);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   padding-bottom: 2px;
@@ -342,7 +342,8 @@ a:hover {
 
 /* 11. Homepage Two-Page Carousel & Slide Indicator */
 .home-body {
-  overflow: hidden;
+  overflow-x: hidden;
+  overscroll-behavior-y: auto;
 }
 
 .home-carousel {
@@ -411,8 +412,9 @@ a:hover {
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  padding-top: 18dvh;
+  justify-content: center;
+  padding-top: var(--space-4);
+  padding-bottom: 46dvh;
 }
 
 .home-inline-nav {
@@ -485,6 +487,7 @@ a:hover {
   .home-slide-inner {
     justify-content: center;
     padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
   }
 
   .home-inline-nav .site-nav {
