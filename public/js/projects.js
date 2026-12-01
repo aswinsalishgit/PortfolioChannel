@@ -11,8 +11,8 @@
  * How it works: Uses fetch() with async/await and Array.prototype.filter().
  */
 async function fetchPublishedProjects() {
-  const allProjects = window.fetchPublicContent
-    ? await window.fetchPublicContent("projects")
+  const allProjects = window.fetchPublicData
+    ? await window.fetchPublicData("projects")
     : await (await fetch("/api/public?type=projects")).json();
   return allProjects.filter(
     (project) => project.publicationStatus === "published"

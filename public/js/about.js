@@ -32,8 +32,8 @@ async function renderAboutPage() {
   if (!container) return;
 
   try {
-    const site = window.fetchPublicContent
-      ? await window.fetchPublicContent("site")
+    const site = window.fetchPublicData
+      ? await window.fetchPublicData("site")
       : await (await fetch("/api/public?type=site")).json();
     const about = site.about || {};
     container.textContent = "";

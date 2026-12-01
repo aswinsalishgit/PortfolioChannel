@@ -13,7 +13,19 @@ const NAV_ITEMS = [
 ];
 
 const pageCache = new Map();
+window.__pcDataCache = window.__pcDataCache || new Map();
 let navLocked = false;
+
+window.fetchPublicData = async function fetchPublicData(type) {
+  if (window.__pcDataCache.has(type)) {
+    return window.__pcDataCache.get(type);
+  }
+  const res = await fetch(`/api/public?type=${encodeURIComponent(type)}`);
+  if (!res.ok) throw new Error(`Could not load ${type}`);
+  const data = await res.json();
+  window.__pcDataCache.set(type, data);
+  return data;
+};
 
 function isCurrentPage(href) {
   const currentPath = window.location.pathname.replace(/\.html$/, "") || "/";
@@ -63,8 +75,8 @@ function renderFooter() {
   links.className = "footer-links";
 
   const footerItems = [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/aswinsalish/" },
     { label: "GitHub", href: "https://github.com/aswinsalishgit" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/aswinsalish/" },
     { label: "Email", href: "mailto:aswinpulikottil@gmail.com" }
   ];
 
@@ -81,21 +93,6 @@ function renderFooter() {
 
   footerElement.appendChild(links);
 }
-
-const apiCache = new Map();
-
-/**
- * Fetches and caches /api/public?type=... so page switches are instant.
- */
-window.fetchPublicContent = async function fetchPublicContent(type) {
-  if (apiCache.has(type)) return apiCache.get(type);
-  const promise = fetch(`/api/public?type=${encodeURIComponent(type)}`).then((res) => {
-    if (!res.ok) throw new Error(`Could not load ${type}.`);
-    return res.json();
-  });
-  apiCache.set(type, promise);
-  return promise;
-};
 
 async function fetchPageHtml(href) {
   if (pageCache.has(href)) return pageCache.get(href);
@@ -205,7 +202,7 @@ function initPageIndicatorAndScrollNav() {
     fetchPageHtml(item.href).catch(() => {});
   }
   for (const type of ["site", "projects", "writing"]) {
-    window.fetchPublicContent(type).catch(() => {});
+    window.fetchPublicData(type).catch(() => {});
   }
 
   window.addEventListener("wheel", (event) => {
