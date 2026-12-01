@@ -97,13 +97,60 @@ function renderFooter() {
 }
 
 /**
- * Navigates to another page with a brief fade-out transition.
+ * Navigates between separate pages smoothly without a full browser reload
+ * by fetching the target HTML, swapping <main> and metadata, and updating history.
  */
-function navigateSmoothly(href) {
+async function navigateSmoothly(href) {
   document.body.classList.add("is-transitioning");
-  setTimeout(() => {
+  try {
+    const [res] = await Promise.all([
+      fetch(href),
+      new Promise((r) => setTimeout(r, 200))
+    ]);
+    if (!res.ok) throw new Error("Page load failed");
+
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const nextMain = doc.querySelector("main");
+    const currentMain = document.querySelector("main");
+    const nextContainer = doc.querySelector(".page-container");
+    const currentContainer = document.querySelector(".page-container");
+
+    if (!nextMain || !currentMain) throw new Error("Missing main");
+
+    document.title = doc.title;
+    document.body.className = doc.body.className;
+    if (nextContainer && currentContainer) {
+      currentContainer.className = nextContainer.className;
+    }
+    currentMain.replaceWith(nextMain);
+    window.history.pushState({}, "", href);
+    window.scrollTo(0, 0);
+
+    // Re-run header active state, page indicator, and any page-specific scripts
+    const header = document.getElementById("site-header");
+    if (header) {
+      header.textContent = "";
+      renderHeader();
+    }
+    const oldDots = document.querySelector(".carousel-dots");
+    if (oldDots) oldDots.remove();
+    initPageIndicatorAndScrollNav();
+
+    // Load dynamic content if target page uses a data script
+    for (const s of doc.querySelectorAll("script[src]")) {
+      const src = s.getAttribute("src");
+      if (src && src !== "/js/app.js") {
+        const script = document.createElement("script");
+        script.src = src;
+        document.body.appendChild(script);
+      }
+    }
+  } catch {
     window.location.href = href;
-  }, 200);
+  } finally {
+    document.body.classList.remove("is-transitioning");
+  }
 }
 
 /**

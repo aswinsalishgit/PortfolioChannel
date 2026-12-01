@@ -362,9 +362,18 @@ a:hover {
   padding-top: var(--space-2);
 }
 
-body.is-transitioning {
+@view-transition {
+  navigation: auto;
+}
+
+body.is-transitioning main {
   opacity: 0;
-  transition: opacity 220ms ease;
+  transform: translateY(6px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+main {
+  transition: opacity 240ms ease, transform 240ms ease;
 }
 
 .footer-links {
