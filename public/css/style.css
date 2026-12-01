@@ -520,15 +520,25 @@ body:not(.home-body) main>.section {
   padding-right: var(--space-3);
 }
 
+.centered-main {
+  text-align: center;
+  align-items: center;
+}
+
+.centered-main .contact-icons {
+  justify-content: center;
+}
+
 .resume-card {
   display: inline-block;
-  align-self: flex-start;
+  align-self: center;
   margin-top: var(--space-3);
   padding: var(--space-4) var(--space-5);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
   background-color: transparent;
   text-decoration: none;
+  text-align: center;
   color: var(--text-primary);
   transition: border-color 200ms ease;
 }
