@@ -365,8 +365,12 @@ a:hover {
   justify-content: center;
 }
 
-.home-page-container .site-nav a[aria-current="page"],
-.home-page-container .site-nav a:hover {
+.home-inline-nav {
+  margin-top: var(--space-4);
+}
+
+.home-inline-nav .site-nav a[aria-current="page"],
+.home-inline-nav .site-nav a:hover {
   border-bottom-color: transparent;
 }
 
