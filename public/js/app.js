@@ -9,12 +9,11 @@
  * Keeping them in one array makes it easy to add or rename pages later.
  */
 const NAV_ITEMS = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "Writing", href: "/writing" },
-  { label: "Notes", href: "/notes" },
   { label: "About", href: "/about" },
-  { label: "Archive", href: "/archive" }
+  { label: "Projects", href: "/projects" },
+  { label: "Stories", href: "/stories" },
+  { label: "Resume", href: "/resume" },
+  { label: "Contact", href: "/contact" }
 ];
 
 /**
