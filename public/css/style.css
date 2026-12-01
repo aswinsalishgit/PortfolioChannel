@@ -418,6 +418,68 @@ body:not(.home-body) main {
   padding-right: var(--space-3);
 }
 
+body:not(.home-body) main > h1 {
+  position: sticky;
+  top: 0;
+  background-color: var(--bg-page);
+  padding-bottom: var(--space-2);
+  z-index: 5;
+}
+
+.resume-card {
+  display: inline-block;
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.resume-card:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.resume-card-title {
+  display: block;
+  font-weight: 500;
+}
+
+.resume-card-meta {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-top: var(--space-1);
+}
+
+.contact-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.contact-icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+}
+
+.contact-icon-link:hover {
+  color: var(--text-secondary);
+}
+
+.contact-icon-link svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+}
+
 body:not(.home-body) main::-webkit-scrollbar {
   width: 6px;
 }
