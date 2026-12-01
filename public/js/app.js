@@ -73,9 +73,6 @@ function renderFooter() {
   const footerElement = document.getElementById("site-footer");
   if (!footerElement) return;
 
-  const statement = document.createElement("p");
-  statement.textContent = "PortfolioChannel — A quiet, personal archive.";
-
   const links = document.createElement("div");
   links.className = "footer-links";
 
@@ -95,7 +92,6 @@ function renderFooter() {
     links.appendChild(link);
   }
 
-  footerElement.appendChild(statement);
   footerElement.appendChild(links);
 }
 

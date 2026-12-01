@@ -360,11 +360,22 @@ a:hover {
 .home-page-container .site-header {
   margin-bottom: var(--space-3);
   padding-bottom: var(--space-3);
+  border-bottom: none;
+}
+
+.home-page-container .site-nav a[aria-current="page"],
+.home-page-container .site-nav a:hover {
+  border-bottom-color: transparent;
 }
 
 .home-page-container .site-footer {
   margin-top: var(--space-3);
   padding-top: var(--space-3);
+  border-top: none;
+}
+
+.home-page-container .site-footer a {
+  text-decoration: none;
 }
 
 .home-main {
