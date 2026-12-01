@@ -15,12 +15,10 @@ async function hydrateHome() {
 
     if (siteRes.ok) {
       const site = await siteRes.json();
-      const nameEl = document.getElementById("intro-heading");
       const taglineEl = document.getElementById("home-tagline");
       const introEl = document.getElementById("home-intro");
       const currentlyEl = document.getElementById("home-currently");
 
-      if (nameEl && site.name) nameEl.textContent = site.name;
       if (taglineEl && site.tagline) taglineEl.textContent = site.tagline;
       if (introEl && site.intro) introEl.textContent = site.intro;
 
