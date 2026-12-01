@@ -165,7 +165,7 @@ hr {
 
 .site-nav a {
   font-size: var(--text-sm);
-  color: var(--text-primary);
+  color: var(--text-secondary);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   padding-bottom: 2px;
@@ -342,7 +342,6 @@ a:hover {
 
 /* 11. Homepage Two-Page Carousel & Slide Indicator */
 .home-body {
-  overflow-x: hidden;
   overscroll-behavior-y: auto;
 }
 
@@ -409,12 +408,12 @@ a:hover {
 
 /* Homepage Slide Layout & Fixed Portrait */
 .home-slide-inner {
-  height: 100dvh;
+  height: 54dvh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding-top: var(--space-4);
-  padding-bottom: 46dvh;
+  padding-bottom: 0;
 }
 
 .home-inline-nav {
@@ -425,6 +424,10 @@ a:hover {
   flex-direction: column;
   align-items: flex-end;
   gap: var(--space-3);
+}
+
+.home-inline-nav .site-nav a {
+  color: var(--text-primary);
 }
 
 .home-inline-nav .site-nav a[aria-current="page"],
@@ -475,6 +478,10 @@ a:hover {
 }
 
 @media (min-width: 1024px) {
+  .home-body {
+    overflow: hidden;
+  }
+
   .home-carousel {
     width: calc(100vw - clamp(260px, 28vw, 420px));
   }
@@ -485,9 +492,9 @@ a:hover {
   }
 
   .home-slide-inner {
+    height: 100dvh;
     justify-content: center;
     padding-top: var(--space-6);
-    padding-bottom: var(--space-6);
   }
 
   .home-inline-nav .site-nav {
