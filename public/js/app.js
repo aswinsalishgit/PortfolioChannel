@@ -75,15 +75,30 @@ function renderFooter() {
   links.className = "footer-links";
 
   const footerItems = [
-    { label: "GitHub", href: "https://github.com/aswinsalishgit" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/aswinsalish/" },
-    { label: "Email", href: "mailto:aswinpulikottil@gmail.com" }
+    {
+      label: "GitHub",
+      href: "https://github.com/aswinsalishgit",
+      svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>'
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/aswinsalish/",
+      svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg>'
+    },
+    {
+      label: "Email",
+      href: "mailto:aswinpulikottil@gmail.com",
+      svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
+    }
   ];
 
   for (const item of footerItems) {
     const link = document.createElement("a");
     link.href = item.href;
-    link.textContent = item.label;
+    link.className = "footer-icon-link";
+    link.setAttribute("aria-label", item.label);
+    link.title = item.label;
+    link.innerHTML = item.svg;
     if (item.href.startsWith("http")) {
       link.target = "_blank";
       link.rel = "noopener noreferrer";
@@ -164,33 +179,15 @@ async function navigateSmoothly(href, direction = 1) {
 }
 
 function renderPageIndicator() {
-  for (const el of document.querySelectorAll(".carousel-dots, .page-nav-btn")) {
+  for (const el of document.querySelectorAll(".page-nav-btn")) {
     el.remove();
   }
 
-  if (document.body.classList.contains("home-body")) return;
+  if (document.body.classList.contains("home-body") || document.body.classList.contains("detail-page")) {
+    return;
+  }
   const currentIndex = getCurrentNavIndex();
   if (currentIndex === -1) return;
-
-  const nav = document.createElement("nav");
-  nav.className = "carousel-dots";
-  nav.setAttribute("aria-label", "Page progress");
-
-  NAV_ITEMS.forEach((item, index) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = index === currentIndex ? "carousel-dot is-active" : "carousel-dot";
-    btn.setAttribute("aria-label", item.label);
-    if (index === currentIndex) btn.setAttribute("aria-current", "true");
-    btn.addEventListener("click", () => {
-      if (!navLocked && index !== currentIndex) {
-        navigateSmoothly(item.href, index > currentIndex ? 1 : -1);
-      }
-    });
-    nav.appendChild(btn);
-  });
-
-  document.body.appendChild(nav);
 
   if (currentIndex > 0) {
     const prevBtn = document.createElement("button");

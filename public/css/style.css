@@ -8,12 +8,18 @@
    consistent and easy to adjust later. */
 :root {
   /* Colors — harmonized with the portrait palette */
-  --bg-page: #f7f4ed;        /* Warm cream background */
-  --bg-subtle: #eeeae0;      /* Soft stone surface */
-  --text-primary: #1c1c1e;   /* Deep charcoal text */
-  --text-secondary: #5c5e66; /* Muted slate-grey for metadata */
-  --accent: #4c5b7c;         /* Dusty slate-blue accent */
-  --border-subtle: #e0dcd1;  /* Minimal 1px hairline border */
+  --bg-page: #f7f4ed;
+  /* Warm cream background */
+  --bg-subtle: #eeeae0;
+  /* Soft stone surface */
+  --text-primary: #1c1c1e;
+  /* Deep charcoal text */
+  --text-secondary: #5c5e66;
+  /* Muted slate-grey for metadata */
+  --accent: #4c5b7c;
+  /* Dusty slate-blue accent */
+  --border-subtle: #e0dcd1;
+  /* Minimal 1px hairline border */
 
   /* Typography (Plain system fonts only) */
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -22,22 +28,34 @@
     "Liberation Mono", monospace;
 
   /* Type Sizes */
-  --text-xs: 0.875rem;   /* 14px */
-  --text-sm: 1rem;       /* 16px */
-  --text-base: 1.1875rem;/* 19px — comfortable editorial body size */
-  --text-lg: 1.375rem;   /* 22px */
-  --text-xl: 1.875rem;   /* 30px */
+  --text-xs: 0.875rem;
+  /* 14px */
+  --text-sm: 1rem;
+  /* 16px */
+  --text-base: 1.1875rem;
+  /* 19px — comfortable editorial body size */
+  --text-lg: 1.375rem;
+  /* 22px */
+  --text-xl: 1.875rem;
+  /* 30px */
 
   /* Spacing Scale (multiples of 4px/8px for visual rhythm) */
-  --space-1: 0.25rem;  /* 4px */
-  --space-2: 0.5rem;   /* 8px */
-  --space-3: 1rem;     /* 16px */
-  --space-4: 1.5rem;   /* 24px */
-  --space-5: 2.5rem;   /* 40px */
-  --space-6: 4rem;     /* 64px */
+  --space-1: 0.25rem;
+  /* 4px */
+  --space-2: 0.5rem;
+  /* 8px */
+  --space-3: 1rem;
+  /* 16px */
+  --space-4: 1.5rem;
+  /* 24px */
+  --space-5: 2.5rem;
+  /* 40px */
+  --space-6: 4rem;
+  /* 64px */
 
   /* Layout */
-  --max-width: 42rem;  /* ~672px: optimal line length (60–75 characters) */
+  --max-width: 42rem;
+  /* ~672px: optimal line length (60–75 characters) */
 }
 
 /* 2. Base Reset
@@ -382,7 +400,49 @@ body:not(.home-body) .site-nav {
 
 body:not(.home-body) .footer-links {
   justify-content: center;
-  gap: var(--space-3) var(--space-5);
+  gap: var(--space-4);
+  margin-top: 0;
+}
+
+body:not(.home-body) .site-footer {
+  position: fixed;
+  bottom: var(--space-3);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0;
+  z-index: 20;
+}
+
+.footer-icon-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.footer-icon-link:hover {
+  color: var(--text-primary);
+}
+
+.footer-icon-link svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+}
+
+/* Detail pages (Project & Story): hide header/footer/page-nav for full reading space */
+body.detail-page .site-header,
+body.detail-page .site-footer,
+body.detail-page .page-nav-btn {
+  display: none;
+}
+
+body.detail-page .page-container {
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
 }
 
 .page-nav-btn {
@@ -436,7 +496,7 @@ body:not(.home-body) main {
   overflow: hidden;
 }
 
-body:not(.home-body) main > h1 {
+body:not(.home-body) main>h1 {
   flex-shrink: 0;
   padding-bottom: var(--space-2);
 }
@@ -444,7 +504,7 @@ body:not(.home-body) main > h1 {
 body:not(.home-body) #about-content,
 body:not(.home-body) #project-detail,
 body:not(.home-body) #article-detail,
-body:not(.home-body) main > .section {
+body:not(.home-body) main>.section {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -513,14 +573,14 @@ body:not(.home-body) main > .section {
 body:not(.home-body) #about-content::-webkit-scrollbar,
 body:not(.home-body) #project-detail::-webkit-scrollbar,
 body:not(.home-body) #article-detail::-webkit-scrollbar,
-body:not(.home-body) main > .section::-webkit-scrollbar {
+body:not(.home-body) main>.section::-webkit-scrollbar {
   width: 6px;
 }
 
 body:not(.home-body) #about-content::-webkit-scrollbar-button,
 body:not(.home-body) #project-detail::-webkit-scrollbar-button,
 body:not(.home-body) #article-detail::-webkit-scrollbar-button,
-body:not(.home-body) main > .section::-webkit-scrollbar-button {
+body:not(.home-body) main>.section::-webkit-scrollbar-button {
   display: none;
   width: 0;
   height: 0;
@@ -529,14 +589,14 @@ body:not(.home-body) main > .section::-webkit-scrollbar-button {
 body:not(.home-body) #about-content::-webkit-scrollbar-track,
 body:not(.home-body) #project-detail::-webkit-scrollbar-track,
 body:not(.home-body) #article-detail::-webkit-scrollbar-track,
-body:not(.home-body) main > .section::-webkit-scrollbar-track {
+body:not(.home-body) main>.section::-webkit-scrollbar-track {
   background: transparent;
 }
 
 body:not(.home-body) #about-content::-webkit-scrollbar-thumb,
 body:not(.home-body) #project-detail::-webkit-scrollbar-thumb,
 body:not(.home-body) #article-detail::-webkit-scrollbar-thumb,
-body:not(.home-body) main > .section::-webkit-scrollbar-thumb {
+body:not(.home-body) main>.section::-webkit-scrollbar-thumb {
   background-color: var(--border-subtle);
   border-radius: 999px;
 }
@@ -544,7 +604,7 @@ body:not(.home-body) main > .section::-webkit-scrollbar-thumb {
 body:not(.home-body) #about-content::-webkit-scrollbar-thumb:hover,
 body:not(.home-body) #project-detail::-webkit-scrollbar-thumb:hover,
 body:not(.home-body) #article-detail::-webkit-scrollbar-thumb:hover,
-body:not(.home-body) main > .section::-webkit-scrollbar-thumb:hover {
+body:not(.home-body) main>.section::-webkit-scrollbar-thumb:hover {
   background-color: var(--text-secondary);
 }
 
