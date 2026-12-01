@@ -187,7 +187,7 @@ function renderPageIndicator() {
   prevBtn.type = "button";
   prevBtn.className = "page-nav-btn page-nav-prev";
   if (currentIndex === 0) {
-    prevBtn.textContent = "Back";
+    prevBtn.textContent = "Back to Home";
     prevBtn.addEventListener("click", () => {
       window.location.href = "/";
     });
