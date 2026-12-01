@@ -22,11 +22,11 @@
     "Liberation Mono", monospace;
 
   /* Type Sizes */
-  --text-xs: 0.875rem;   /* 14px */
-  --text-sm: 1rem;       /* 16px */
-  --text-base: 1.1875rem;/* 19px — comfortable editorial body size */
-  --text-lg: 1.375rem;   /* 22px */
-  --text-xl: 1.875rem;   /* 30px */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 0.9375rem;/* 15px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.375rem;   /* 22px */
 
   /* Spacing Scale (multiples of 4px/8px for visual rhythm) */
   --space-1: 0.25rem;  /* 4px */
@@ -441,15 +441,15 @@ body:not(.home-body) main > .section {
   padding: var(--space-4) var(--space-5);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
-  background-color: var(--bg-subtle);
+  background-color: transparent;
   text-decoration: none;
   color: var(--text-primary);
-  transition: border-color 200ms ease, background-color 200ms ease;
+  transition: border-color 200ms ease;
 }
 
 .resume-card:hover {
   border-color: var(--text-secondary);
-  background-color: var(--bg-page);
+  background-color: transparent;
   color: var(--text-primary);
 }
 
