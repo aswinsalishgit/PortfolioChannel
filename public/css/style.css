@@ -7,12 +7,13 @@
    Defining colors, fonts, and spacing in one place keeps the whole site
    consistent and easy to adjust later. */
 :root {
-  /* Colors */
-  --bg-page: #faf8f5;        /* Warm off-white background */
-  --bg-subtle: #f2efe9;      /* Slightly darker warm surface for hover/code */
-  --text-primary: #1a1a1a;   /* Near-black for comfortable reading */
-  --text-secondary: #5c5a55; /* Muted grey-brown for metadata and captions */
-  --border-subtle: #e2dfd7;  /* Minimal 1px hairline border */
+  /* Colors — harmonized with the portrait palette */
+  --bg-page: #f7f4ed;        /* Warm cream background */
+  --bg-subtle: #eeeae0;      /* Soft stone surface */
+  --text-primary: #1c1c1e;   /* Deep charcoal text */
+  --text-secondary: #5c5e66; /* Muted slate-grey for metadata */
+  --accent: #4c5b7c;         /* Dusty slate-blue accent */
+  --border-subtle: #e0dcd1;  /* Minimal 1px hairline border */
 
   /* Typography (Plain system fonts only) */
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -82,7 +83,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--text-primary);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -131,11 +132,6 @@ p {
   font-size: var(--text-sm);
 }
 
-.mono {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-}
-
 hr {
   border: 0;
   border-top: 1px solid var(--border-subtle);
@@ -177,12 +173,12 @@ hr {
 
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
-  color: var(--text-primary);
-  border-bottom-color: var(--text-primary);
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
-/* 7. Links & Buttons
-   Plain, readable text links and minimal bordered buttons. */
+/* 7. Links
+   Plain, readable text links. */
 a {
   color: var(--text-primary);
   text-decoration: underline;
@@ -191,36 +187,8 @@ a {
 }
 
 a:hover {
-  text-decoration-color: var(--text-primary);
-}
-
-.button {
-  display: inline-block;
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  line-height: 1.4;
-  color: var(--text-primary);
-  background-color: transparent;
-  border: 1px solid var(--text-primary);
-  padding: var(--space-2) var(--space-3);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.button:hover {
-  background-color: var(--text-primary);
-  color: var(--bg-page);
-}
-
-.button-subtle {
-  border-color: var(--border-subtle);
-  color: var(--text-secondary);
-}
-
-.button-subtle:hover {
-  border-color: var(--text-primary);
-  background-color: var(--bg-subtle);
-  color: var(--text-primary);
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 /* 8. Editorial Lists & Journal Sections
@@ -372,9 +340,29 @@ a:hover {
   margin-top: var(--space-2);
 }
 
-/* 11. Responsive Rules (Desktop & Larger Screens)
+/* 11. Homepage Two-Column Shell & Centered Portrait */
+.home-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.home-figure {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 var(--space-3) var(--space-5);
+}
+
+.home-figure img {
+  display: block;
+  width: 150px;
+  height: auto;
+}
+
+/* 12. Responsive Rules (Desktop & Larger Screens)
    Mobile styles come first above; here we add generous left margin,
-   wider vertical spacing, and horizontal date/title alignment. */
+   wider vertical spacing, horizontal date/title alignment, and
+   vertical centering for the homepage portrait. */
 @media (min-width: 768px) {
   .page-container {
     margin-left: clamp(2rem, 8vw, 6.5rem);
@@ -390,5 +378,29 @@ a:hover {
 
   .entry-meta {
     flex-shrink: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-shell {
+    grid-template-columns: minmax(0, calc(var(--max-width) + 8rem)) 1fr;
+    min-height: 100vh;
+    align-items: stretch;
+  }
+
+  .home-figure {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .home-figure img {
+    width: clamp(180px, 18vw, 250px);
+    max-height: 78vh;
+    object-fit: contain;
   }
 }
