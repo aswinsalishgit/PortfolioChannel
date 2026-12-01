@@ -47,9 +47,7 @@ function renderHeader() {
   const navList = document.createElement("ul");
   navList.className = "site-nav";
 
-  const headerItems = [{ label: "Home", href: "/" }, ...NAV_ITEMS];
-
-  for (const item of headerItems) {
+  for (const item of NAV_ITEMS) {
     const listItem = document.createElement("li");
     const link = document.createElement("a");
     link.href = item.href;
@@ -185,16 +183,21 @@ function renderPageIndicator() {
   const currentIndex = getCurrentNavIndex();
   if (currentIndex === -1) return;
 
-  if (currentIndex > 0) {
-    const prevBtn = document.createElement("button");
-    prevBtn.type = "button";
-    prevBtn.className = "page-nav-btn page-nav-prev";
+  const prevBtn = document.createElement("button");
+  prevBtn.type = "button";
+  prevBtn.className = "page-nav-btn page-nav-prev";
+  if (currentIndex === 0) {
+    prevBtn.textContent = "Back";
+    prevBtn.addEventListener("click", () => {
+      window.location.href = "/";
+    });
+  } else {
     prevBtn.textContent = "Prev";
     prevBtn.addEventListener("click", () => {
       if (!navLocked) navigateSmoothly(NAV_ITEMS[currentIndex - 1].href, -1);
     });
-    document.body.appendChild(prevBtn);
   }
+  document.body.appendChild(prevBtn);
 
   if (currentIndex < NAV_ITEMS.length - 1) {
     const nextBtn = document.createElement("button");

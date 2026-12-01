@@ -394,8 +394,24 @@ body:not(.home-body) .site-header {
 }
 
 body:not(.home-body) .site-nav {
+  flex-wrap: nowrap;
   justify-content: center;
-  gap: var(--space-3) var(--space-5);
+  gap: var(--space-3);
+}
+
+body:not(.home-body) .site-nav a {
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  body:not(.home-body) .site-nav {
+    gap: var(--space-3) var(--space-5);
+  }
+
+  body:not(.home-body) .site-nav a {
+    font-size: var(--text-sm);
+  }
 }
 
 body:not(.home-body) .site-footer {
