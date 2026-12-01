@@ -175,7 +175,9 @@ function initPageIndicatorAndScrollNav() {
     btn.setAttribute("aria-label", item.label);
     if (index === currentIndex) btn.setAttribute("aria-current", "true");
     btn.addEventListener("click", () => {
-      if (index !== currentIndex) navigateSmoothly(item.href);
+      if (index !== currentIndex) {
+        navigateSmoothly(item.href, index > currentIndex ? 1 : -1);
+      }
     });
     nav.appendChild(btn);
   });
@@ -191,10 +193,34 @@ function initPageIndicatorAndScrollNav() {
 
     if (event.deltaY > 0 && atBottom && currentIndex < NAV_ITEMS.length - 1) {
       navLocked = true;
-      navigateSmoothly(NAV_ITEMS[currentIndex + 1].href);
+      navigateSmoothly(NAV_ITEMS[currentIndex + 1].href, 1);
     } else if (event.deltaY < 0 && atTop && currentIndex > 0) {
       navLocked = true;
-      navigateSmoothly(NAV_ITEMS[currentIndex - 1].href);
+      navigateSmoothly(NAV_ITEMS[currentIndex - 1].href, -1);
+    }
+  }, { passive: true });
+
+  // Mobile horizontal touch swipe between pages
+  let touchStartX = 0;
+  let touchStartY = 0;
+  window.addEventListener("touchstart", (event) => {
+    if (event.touches.length !== 1) return;
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
+  }, { passive: true });
+
+  window.addEventListener("touchend", (event) => {
+    if (navLocked || event.changedTouches.length !== 1) return;
+    const dx = event.changedTouches[0].clientX - touchStartX;
+    const dy = event.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+
+    if (dx < 0 && currentIndex < NAV_ITEMS.length - 1) {
+      navLocked = true;
+      navigateSmoothly(NAV_ITEMS[currentIndex + 1].href, 1);
+    } else if (dx > 0 && currentIndex > 0) {
+      navLocked = true;
+      navigateSmoothly(NAV_ITEMS[currentIndex - 1].href, -1);
     }
   }, { passive: true });
 }
