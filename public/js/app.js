@@ -194,11 +194,10 @@ function initPageIndicatorAndScrollNav() {
     const currentIndex = getCurrentNavIndex();
     if (currentIndex === -1) return;
 
-    const isFixed = document.body.classList.contains("fixed-page");
-    const atTop = isFixed || window.scrollY <= 2;
+    const main = document.querySelector("main");
+    const atTop = !main || main.scrollTop <= 2;
     const atBottom =
-      isFixed ||
-      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      !main || main.scrollTop + main.clientHeight >= main.scrollHeight - 2;
 
     if (event.deltaY > 0 && atBottom && currentIndex < NAV_ITEMS.length - 1) {
       navigateSmoothly(NAV_ITEMS[currentIndex + 1].href, 1);

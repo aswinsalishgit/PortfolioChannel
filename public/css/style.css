@@ -335,9 +335,38 @@ a:hover {
   text-decoration: none;
 }
 
-/* Extra bottom breathing room for the page progress indicator */
-.page-container {
-  padding-bottom: var(--space-6);
+/* Shared fixed-shell layout for all separate pages:
+   Header stays at top, <main> scrolls only if needed, footer stays fixed at bottom. */
+body:not(.home-body) {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body:not(.home-body) .page-container {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--space-5);
+}
+
+body:not(.home-body) .site-header {
+  flex-shrink: 0;
+  margin-bottom: var(--space-4);
+}
+
+body:not(.home-body) main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: var(--space-2);
+  scrollbar-width: thin;
+}
+
+body:not(.home-body) .site-footer {
+  flex-shrink: 0;
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
 }
 
 @view-transition {
