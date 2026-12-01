@@ -384,7 +384,7 @@ a:hover {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0;
+  padding: 0 0 var(--space-6);
 }
 
 .home-figure img {
