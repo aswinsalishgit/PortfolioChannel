@@ -20,17 +20,22 @@
             I am a storyteller who accidentally became an engineer, and an
             engineer who hasn't stopped thinking like a storyteller.
           </p>
-          <nav class="home-inline-nav" aria-label="Primary navigation">
-            <ul id="nav-carousel" class="nav-carousel">
-              <li class="nav-carousel-item"><a href="/" aria-current="page">Home</a></li>
-              <li class="nav-carousel-item"><a href="/projects">Projects</a></li>
-              <li class="nav-carousel-item"><a href="/writing">Writing</a></li>
-              <li class="nav-carousel-item"><a href="/notes">Notes</a></li>
-              <li class="nav-carousel-item"><a href="/about">About</a></li>
-              <li class="nav-carousel-item"><a href="/archive">Archive</a></li>
-            </ul>
-            <div id="nav-dots" class="nav-dots" role="tablist" aria-label="Navigation slides"></div>
-          </nav>
+          <div class="home-nav-carousel">
+            <nav id="home-nav-viewport" class="home-inline-nav" aria-label="Primary navigation">
+              <ul class="site-nav home-nav-track">
+                <li><a href="/" aria-current="page">Home</a></li>
+                <li><a href="/projects">Projects</a></li>
+                <li><a href="/writing">Writing</a></li>
+                <li><a href="/notes">Notes</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/archive">Archive</a></li>
+              </ul>
+            </nav>
+            <div class="nav-dots" aria-label="Navigation pages">
+              <button type="button" class="nav-dot" data-page="0" aria-label="Show first 3 links" aria-pressed="true"></button>
+              <button type="button" class="nav-dot" data-page="1" aria-label="Show next 3 links" aria-pressed="false"></button>
+            </div>
+          </div>
         </section>
       </main>
     </div>
@@ -41,6 +46,6 @@
   </div>
 
   <script src="/js/app.js" defer></script>
-  <script src="/js/home-carousel.js" defer></script>
+  <script src="/js/home.js" defer></script>
 </body>
 </html>
