@@ -94,8 +94,62 @@ function renderFooter() {
   footerElement.appendChild(links);
 }
 
+/**
+ * Renders the bottom pill indicator and enables scroll/swipe navigation
+ * between pages when <body data-page-nav="true"> is present.
+ */
+function initPageNavigation() {
+  if (document.body.dataset.pageNav !== "true") return;
+
+  const currentIndex = NAV_ITEMS.findIndex((item) => isCurrentPage(item.href));
+  if (currentIndex === -1) return;
+
+  const nav = document.createElement("nav");
+  nav.className = "carousel-dots";
+  nav.setAttribute("aria-label", "Page navigation");
+
+  function navigateTo(href) {
+    document.body.classList.add("is-leaving");
+    setTimeout(() => {
+      window.location.href = href;
+    }, 200);
+  }
+
+  NAV_ITEMS.forEach((item, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = index === currentIndex ? "carousel-dot is-active" : "carousel-dot";
+    dot.setAttribute("aria-label", item.label);
+    if (index === currentIndex) {
+      dot.setAttribute("aria-current", "true");
+    }
+    dot.addEventListener("click", () => {
+      if (index !== currentIndex) navigateTo(item.href);
+    });
+    nav.appendChild(dot);
+  });
+
+  document.body.appendChild(nav);
+
+  let navLocked = false;
+  window.addEventListener("wheel", (event) => {
+    if (navLocked) return;
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (Math.abs(delta) < 18) return;
+
+    if (delta > 0 && currentIndex < NAV_ITEMS.length - 1) {
+      navLocked = true;
+      navigateTo(NAV_ITEMS[currentIndex + 1].href);
+    } else if (delta < 0 && currentIndex > 0) {
+      navLocked = true;
+      navigateTo(NAV_ITEMS[currentIndex - 1].href);
+    }
+  }, { passive: true });
+}
+
 // Run layout setup once the HTML document has finished parsing.
 document.addEventListener("DOMContentLoaded", () => {
   renderHeader();
   renderFooter();
+  initPageNavigation();
 });

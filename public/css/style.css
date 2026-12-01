@@ -456,7 +456,50 @@ a:hover {
   object-fit: contain;
 }
 
-/* 12. Responsive Rules (Desktop & Larger Screens)
+/* 12. Locked Single-Screen Pages (Resume & Contact) & Page Transition */
+body {
+  transition: opacity 220ms ease;
+}
+
+body.is-leaving {
+  opacity: 0;
+}
+
+.locked-page {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+}
+
+.locked-page .page-container {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: var(--space-6);
+}
+
+.locked-page .site-header {
+  margin-bottom: var(--space-3);
+}
+
+.locked-page .site-footer {
+  margin-top: var(--space-3);
+  padding-bottom: var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .locked-page {
+    overflow: hidden;
+    height: 100dvh;
+  }
+
+  .locked-page .page-container {
+    height: 100dvh;
+  }
+}
+
+/* 13. Responsive Rules (Desktop & Larger Screens)
    Mobile styles come first above; here we add generous left margin,
    wider vertical spacing, horizontal date/title alignment, and
    vertical centering for the homepage portrait. */
