@@ -164,8 +164,9 @@ async function navigateSmoothly(href, direction = 1) {
 }
 
 function renderPageIndicator() {
-  const existing = document.querySelector(".carousel-dots");
-  if (existing) existing.remove();
+  for (const el of document.querySelectorAll(".carousel-dots, .page-nav-btn")) {
+    el.remove();
+  }
 
   if (document.body.classList.contains("home-body")) return;
   const currentIndex = getCurrentNavIndex();
@@ -190,6 +191,28 @@ function renderPageIndicator() {
   });
 
   document.body.appendChild(nav);
+
+  if (currentIndex > 0) {
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "page-nav-btn page-nav-prev";
+    prevBtn.textContent = "Prev";
+    prevBtn.addEventListener("click", () => {
+      if (!navLocked) navigateSmoothly(NAV_ITEMS[currentIndex - 1].href, -1);
+    });
+    document.body.appendChild(prevBtn);
+  }
+
+  if (currentIndex < NAV_ITEMS.length - 1) {
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "page-nav-btn page-nav-next";
+    nextBtn.textContent = "Next";
+    nextBtn.addEventListener("click", () => {
+      if (!navLocked) navigateSmoothly(NAV_ITEMS[currentIndex + 1].href, 1);
+    });
+    document.body.appendChild(nextBtn);
+  }
 }
 
 function initPageIndicatorAndScrollNav() {
@@ -204,48 +227,6 @@ function initPageIndicatorAndScrollNav() {
   for (const type of ["site", "projects", "writing"]) {
     window.fetchPublicData(type).catch(() => {});
   }
-
-  window.addEventListener("wheel", (event) => {
-    if (navLocked || Math.abs(event.deltaY) < 25) return;
-    const main = document.querySelector("main");
-    const mainIsScrollable = main && main.scrollHeight > main.clientHeight + 2;
-    if (mainIsScrollable && event.target instanceof Element && event.target.closest("main")) {
-      return;
-    }
-
-    const currentIndex = getCurrentNavIndex();
-    if (currentIndex === -1) return;
-
-    if (event.deltaY > 0 && currentIndex < NAV_ITEMS.length - 1) {
-      navigateSmoothly(NAV_ITEMS[currentIndex + 1].href, 1);
-    } else if (event.deltaY < 0 && currentIndex > 0) {
-      navigateSmoothly(NAV_ITEMS[currentIndex - 1].href, -1);
-    }
-  }, { passive: true });
-
-  let touchStartX = 0;
-  let touchStartY = 0;
-  window.addEventListener("touchstart", (event) => {
-    if (event.touches.length !== 1) return;
-    touchStartX = event.touches[0].clientX;
-    touchStartY = event.touches[0].clientY;
-  }, { passive: true });
-
-  window.addEventListener("touchend", (event) => {
-    if (navLocked || event.changedTouches.length !== 1) return;
-    const currentIndex = getCurrentNavIndex();
-    if (currentIndex === -1) return;
-
-    const dx = event.changedTouches[0].clientX - touchStartX;
-    const dy = event.changedTouches[0].clientY - touchStartY;
-    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
-
-    if (dx < 0 && currentIndex < NAV_ITEMS.length - 1) {
-      navigateSmoothly(NAV_ITEMS[currentIndex + 1].href, 1);
-    } else if (dx > 0 && currentIndex > 0) {
-      navigateSmoothly(NAV_ITEMS[currentIndex - 1].href, -1);
-    }
-  }, { passive: true });
 }
 
 document.addEventListener("DOMContentLoaded", () => {

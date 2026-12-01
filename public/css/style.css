@@ -344,17 +344,53 @@ body:not(.home-body) {
 
 body:not(.home-body) .page-container {
   height: 100dvh;
+  max-width: none;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  margin-left: auto;
-  margin-right: auto;
-  padding-bottom: var(--space-5);
+  margin: 0;
+  padding: var(--space-4) clamp(1.25rem, 6vw, 5rem) var(--space-5);
 }
 
 body:not(.home-body) .site-header {
   flex-shrink: 0;
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
   padding-bottom: var(--space-2);
+}
+
+body:not(.home-body) .site-nav {
+  justify-content: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+body:not(.home-body) .footer-links {
+  justify-content: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.page-nav-btn {
+  position: fixed;
+  bottom: var(--space-3);
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+  z-index: 20;
+}
+
+.page-nav-btn:hover {
+  color: var(--text-secondary);
+}
+
+.page-nav-prev {
+  left: clamp(1.25rem, 4vw, 3rem);
+}
+
+.page-nav-next {
+  right: clamp(1.25rem, 4vw, 3rem);
 }
 
 body:not(.home-body) .section {
