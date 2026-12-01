@@ -191,7 +191,11 @@ function initPageIndicatorAndScrollNav() {
 
   window.addEventListener("wheel", (event) => {
     if (navLocked || Math.abs(event.deltaY) < 25) return;
-    if (event.target instanceof Element && event.target.closest("main")) return;
+    const main = document.querySelector("main");
+    const mainIsScrollable = main && main.scrollHeight > main.clientHeight + 2;
+    if (mainIsScrollable && event.target instanceof Element && event.target.closest("main")) {
+      return;
+    }
 
     const currentIndex = getCurrentNavIndex();
     if (currentIndex === -1) return;
