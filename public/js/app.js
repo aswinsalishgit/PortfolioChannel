@@ -44,7 +44,9 @@ function renderHeader() {
   const navList = document.createElement("ul");
   navList.className = "site-nav";
 
-  for (const item of NAV_ITEMS) {
+  const headerItems = [{ label: "Home", href: "/" }, ...NAV_ITEMS];
+
+  for (const item of headerItems) {
     const listItem = document.createElement("li");
     const link = document.createElement("a");
     link.href = item.href;
@@ -95,54 +97,57 @@ function renderFooter() {
 }
 
 /**
- * Renders the bottom pill indicator and enables scroll/swipe navigation
- * between pages when <body data-page-nav="true"> is present.
+ * Navigates to another page with a brief fade-out transition.
  */
-function initPageNavigation() {
-  if (document.body.dataset.pageNav !== "true") return;
+function navigateSmoothly(href) {
+  document.body.classList.add("is-transitioning");
+  setTimeout(() => {
+    window.location.href = href;
+  }, 200);
+}
+
+/**
+ * Renders a minimal pill indicator at the bottom of separate pages
+ * showing the current page among About, Projects, Stories, Resume, Contact,
+ * and enables smooth scroll/swipe navigation between them.
+ */
+function initPageIndicatorAndScrollNav() {
+  if (document.body.classList.contains("home-body")) return;
 
   const currentIndex = NAV_ITEMS.findIndex((item) => isCurrentPage(item.href));
   if (currentIndex === -1) return;
 
   const nav = document.createElement("nav");
   nav.className = "carousel-dots";
-  nav.setAttribute("aria-label", "Page navigation");
-
-  function navigateTo(href) {
-    document.body.classList.add("is-leaving");
-    setTimeout(() => {
-      window.location.href = href;
-    }, 200);
-  }
+  nav.setAttribute("aria-label", "Page progress");
 
   NAV_ITEMS.forEach((item, index) => {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = index === currentIndex ? "carousel-dot is-active" : "carousel-dot";
-    dot.setAttribute("aria-label", item.label);
-    if (index === currentIndex) {
-      dot.setAttribute("aria-current", "true");
-    }
-    dot.addEventListener("click", () => {
-      if (index !== currentIndex) navigateTo(item.href);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = index === currentIndex ? "carousel-dot is-active" : "carousel-dot";
+    btn.setAttribute("aria-label", item.label);
+    if (index === currentIndex) btn.setAttribute("aria-current", "true");
+    btn.addEventListener("click", () => {
+      if (index !== currentIndex) navigateSmoothly(item.href);
     });
-    nav.appendChild(dot);
+    nav.appendChild(btn);
   });
 
   document.body.appendChild(nav);
 
   let navLocked = false;
   window.addEventListener("wheel", (event) => {
-    if (navLocked) return;
-    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-    if (Math.abs(delta) < 18) return;
+    if (navLocked || Math.abs(event.deltaY) < 25) return;
+    const atTop = window.scrollY <= 2;
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
 
-    if (delta > 0 && currentIndex < NAV_ITEMS.length - 1) {
+    if (event.deltaY > 0 && atBottom && currentIndex < NAV_ITEMS.length - 1) {
       navLocked = true;
-      navigateTo(NAV_ITEMS[currentIndex + 1].href);
-    } else if (delta < 0 && currentIndex > 0) {
+      navigateSmoothly(NAV_ITEMS[currentIndex + 1].href);
+    } else if (event.deltaY < 0 && atTop && currentIndex > 0) {
       navLocked = true;
-      navigateTo(NAV_ITEMS[currentIndex - 1].href);
+      navigateSmoothly(NAV_ITEMS[currentIndex - 1].href);
     }
   }, { passive: true });
 }
@@ -151,5 +156,5 @@ function initPageNavigation() {
 document.addEventListener("DOMContentLoaded", () => {
   renderHeader();
   renderFooter();
-  initPageNavigation();
+  initPageIndicatorAndScrollNav();
 });
