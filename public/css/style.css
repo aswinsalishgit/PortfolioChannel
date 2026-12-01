@@ -359,8 +359,6 @@ body:not(.home-body) main {
   min-height: 0;
   overflow-y: auto;
   padding-right: var(--space-3);
-  scrollbar-width: thin;
-  scrollbar-color: var(--text-primary) transparent;
 }
 
 body:not(.home-body) main::-webkit-scrollbar {
@@ -378,8 +376,12 @@ body:not(.home-body) main::-webkit-scrollbar-track {
 }
 
 body:not(.home-body) main::-webkit-scrollbar-thumb {
-  background-color: var(--text-primary);
+  background-color: var(--border-subtle);
   border-radius: 999px;
+}
+
+body:not(.home-body) main::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-secondary);
 }
 
 body:not(.home-body) .site-footer {
