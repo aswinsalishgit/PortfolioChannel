@@ -340,7 +340,73 @@ a:hover {
   margin-top: var(--space-2);
 }
 
-/* 11. Homepage Two-Column Shell & Non-Scrollable Centered Layout */
+/* 11. Homepage Two-Page Carousel & Slide Indicator */
+.home-body {
+  overflow: hidden;
+}
+
+.home-carousel {
+  display: flex;
+  width: 100vw;
+  height: 100dvh;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.home-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.home-slide {
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+}
+
+.home-slide-archive {
+  overflow-y: auto;
+  padding-bottom: var(--space-6);
+}
+
+.home-slide-archive .section:first-child {
+  margin-top: 0;
+}
+
+.carousel-dots {
+  position: fixed;
+  bottom: var(--space-3);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 20;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--border-subtle);
+  cursor: pointer;
+  transition: width 260ms ease, background-color 260ms ease;
+}
+
+.carousel-dot.is-active {
+  width: 32px;
+  background-color: var(--text-primary);
+}
+
+/* Homepage Slide 1 Layout */
 .home-shell {
   display: flex;
   flex-direction: column;
@@ -365,62 +431,13 @@ a:hover {
   justify-content: center;
 }
 
-.home-nav-carousel {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-4);
-}
-
 .home-inline-nav {
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  width: 13.5rem;
-  max-width: calc(100% - 2.5rem);
-}
-
-.home-inline-nav::-webkit-scrollbar {
-  display: none;
-}
-
-.home-nav-track {
-  flex-wrap: nowrap;
-  gap: 0;
-}
-
-.home-nav-track li {
-  flex: 0 0 calc(100% / 3);
-  scroll-snap-align: start;
+  margin-top: var(--space-4);
 }
 
 .home-inline-nav .site-nav a[aria-current="page"],
 .home-inline-nav .site-nav a:hover {
   border-bottom-color: transparent;
-}
-
-.nav-dots {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.nav-dot {
-  width: 6px;
-  height: 6px;
-  padding: 0;
-  border: 1px solid var(--text-secondary);
-  border-radius: 50%;
-  background-color: transparent;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.nav-dot[aria-pressed="true"] {
-  background-color: var(--accent);
-  border-color: var(--accent);
 }
 
 .home-main {

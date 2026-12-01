@@ -8,42 +8,89 @@
   <meta name="description" content="Aswin Salish: storyteller, engineer, and personal archive.">
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="home-body">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <div class="home-shell">
-    <div class="page-container home-page-container">
-      <main id="main-content" class="home-main">
-        <section aria-labelledby="intro-heading">
-          <h1 id="intro-heading">Aswin Salish</h1>
-          <p id="home-tagline">
-            I am a storyteller who accidentally became an engineer, and an
-            engineer who hasn't stopped thinking like a storyteller.
-          </p>
-          <div class="home-nav-carousel">
-            <nav id="home-nav-viewport" class="home-inline-nav" aria-label="Primary navigation">
-              <ul class="site-nav home-nav-track">
-                <li><a href="/" aria-current="page">Home</a></li>
-                <li><a href="/projects">Projects</a></li>
-                <li><a href="/writing">Writing</a></li>
-                <li><a href="/notes">Notes</a></li>
-                <li><a href="/about">About</a></li>
-                <li><a href="/archive">Archive</a></li>
-              </ul>
-            </nav>
-            <div class="nav-dots" aria-label="Navigation pages">
-              <button type="button" class="nav-dot" data-page="0" aria-label="Show first 3 links" aria-pressed="true"></button>
-              <button type="button" class="nav-dot" data-page="1" aria-label="Show next 3 links" aria-pressed="false"></button>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
+  <div id="home-carousel" class="home-carousel" role="region" aria-label="Homepage sections">
+    <!-- Slide 1: Identity & Portrait -->
+    <section class="home-slide" aria-label="Introduction">
+      <div class="home-shell">
+        <div class="page-container home-page-container">
+          <main id="main-content" class="home-main">
+            <section aria-labelledby="intro-heading">
+              <h1 id="intro-heading">Aswin Salish</h1>
+              <p id="home-tagline">
+                I am a storyteller who accidentally became an engineer, and an
+                engineer who hasn't stopped thinking like a storyteller.
+              </p>
+              <nav class="home-inline-nav" aria-label="Primary navigation">
+                <ul class="site-nav">
+                  <li><a href="/" aria-current="page">Home</a></li>
+                  <li><a href="/projects">Projects</a></li>
+                  <li><a href="/writing">Writing</a></li>
+                  <li><a href="/notes">Notes</a></li>
+                  <li><a href="/about">About</a></li>
+                  <li><a href="/archive">Archive</a></li>
+                </ul>
+              </nav>
+            </section>
+          </main>
+        </div>
 
-    <aside class="home-figure" aria-label="Portrait">
-      <img src="/images/aswin.png" alt="Aswin Salish">
-    </aside>
+        <aside class="home-figure" aria-label="Portrait">
+          <img src="/images/aswin.png" alt="Aswin Salish">
+        </aside>
+      </div>
+    </section>
+
+    <!-- Slide 2: Selected Projects, Recent Writing, Recent Notes, Currently Exploring -->
+    <section class="home-slide home-slide-archive" aria-label="Overview">
+      <div class="page-container">
+        <section class="section" aria-labelledby="projects-heading">
+          <div class="section-heading">
+            <h2 id="projects-heading">Selected Projects</h2>
+            <a class="section-more" href="/projects">All projects</a>
+          </div>
+          <ul id="home-projects" class="entry-list">
+            <li class="entry-item muted">Loading projects...</li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="writing-heading">
+          <div class="section-heading">
+            <h2 id="writing-heading">Recent Writing</h2>
+            <a class="section-more" href="/writing">All writing</a>
+          </div>
+          <ul id="home-writing" class="entry-list">
+            <li class="entry-item muted">Loading writing...</li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="notes-heading">
+          <div class="section-heading">
+            <h2 id="notes-heading">Recent Notes</h2>
+            <a class="section-more" href="/notes">All notes</a>
+          </div>
+          <ul id="home-notes" class="entry-list">
+            <li class="entry-item muted">Loading notes...</li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="currently-heading">
+          <h2 id="currently-heading">Currently Exploring</h2>
+          <ul id="home-currently" class="entry-list">
+            <li class="entry-item muted">Loading...</li>
+          </ul>
+        </section>
+      </div>
+    </section>
   </div>
+
+  <!-- Sidewise slide indicator -->
+  <nav class="carousel-dots" aria-label="Slide navigation">
+    <button class="carousel-dot is-active" type="button" data-slide="0" aria-label="Page 1" aria-current="true"></button>
+    <button class="carousel-dot" type="button" data-slide="1" aria-label="Page 2"></button>
+  </nav>
 
   <script src="/js/app.js" defer></script>
   <script src="/js/home.js" defer></script>
