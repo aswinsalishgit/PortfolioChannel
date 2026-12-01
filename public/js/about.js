@@ -41,33 +41,6 @@ async function renderAboutPage() {
     appendAboutSection(container, "Biography", about.biography);
     appendAboutSection(container, "Personal Story", about.story);
     appendAboutSection(container, "Interests", about.interests);
-    appendAboutSection(container, "Current Learning", about.currentLearning);
-
-    // Currently section
-    if (Array.isArray(site.currently) && site.currently.length > 0) {
-      const currentlySection = document.createElement("section");
-      currentlySection.className = "section";
-
-      const heading = document.createElement("h2");
-      heading.textContent = "Currently";
-      currentlySection.appendChild(heading);
-
-      const list = document.createElement("ul");
-      list.className = "entry-list";
-
-      for (const itemText of site.currently) {
-        const item = document.createElement("li");
-        item.className = "entry-item";
-        const p = document.createElement("p");
-        p.className = "entry-summary";
-        p.textContent = itemText;
-        item.appendChild(p);
-        list.appendChild(item);
-      }
-
-      currentlySection.appendChild(list);
-      container.appendChild(currentlySection);
-    }
   } catch (error) {
     container.textContent = "Unable to load about information right now.";
   }

@@ -346,6 +346,8 @@ body:not(.home-body) .page-container {
   height: 100dvh;
   display: flex;
   flex-direction: column;
+  margin-left: auto;
+  margin-right: auto;
   padding-bottom: var(--space-5);
 }
 
