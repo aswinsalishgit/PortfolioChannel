@@ -351,7 +351,26 @@ body:not(.home-body) .page-container {
 
 body:not(.home-body) .site-header {
   flex-shrink: 0;
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+}
+
+body:not(.home-body) .section {
+  margin-top: var(--space-3);
+}
+
+body:not(.home-body) .entry-item {
+  padding: var(--space-2) 0;
+}
+
+body:not(.home-body) h2 {
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-2);
+  font-size: var(--text-base);
+}
+
+body:not(.home-body) p {
+  margin-bottom: var(--space-2);
 }
 
 body:not(.home-body) main {
