@@ -42,7 +42,7 @@ function renderHeader() {
   const titleLink = document.createElement("a");
   titleLink.href = "/";
   titleLink.className = "site-title";
-  titleLink.textContent = "PortfolioChannel";
+  titleLink.textContent = "Aswin Salish";
 
   const nav = document.createElement("nav");
   nav.setAttribute("aria-label", "Primary navigation");

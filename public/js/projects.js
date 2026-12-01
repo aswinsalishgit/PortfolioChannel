@@ -142,12 +142,12 @@ async function renderProjectDetail() {
     const project = projects.find((item) => item.slug === slug);
 
     if (!project) {
-      document.title = "Project Not Found — PortfolioChannel";
+      document.title = "Project Not Found — Aswin Salish";
       container.textContent = "Project not found.";
       return;
     }
 
-    document.title = `${project.title} — PortfolioChannel`;
+    document.title = `${project.title} — Aswin Salish`;
     container.textContent = "";
 
     // Header: title, short description, metadata, and external links

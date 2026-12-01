@@ -108,12 +108,12 @@ async function renderArticleDetail() {
     const article = articles.find((item) => item.slug === slug);
 
     if (!article) {
-      document.title = "Article Not Found — PortfolioChannel";
+      document.title = "Article Not Found — Aswin Salish";
       container.textContent = "Article not found.";
       return;
     }
 
-    document.title = `${article.title} — PortfolioChannel`;
+    document.title = `${article.title} — Aswin Salish`;
     container.textContent = "";
 
     const header = document.createElement("header");
