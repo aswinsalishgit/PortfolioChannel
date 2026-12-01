@@ -202,9 +202,9 @@ function initHomeCarousel() {
       if (progress < 1) {
         requestAnimationFrame(step);
       } else {
-        isAnimating = false;
         track.style.scrollSnapType = "";
         track.style.scrollBehavior = "";
+        isAnimating = false;
       }
     }
 
