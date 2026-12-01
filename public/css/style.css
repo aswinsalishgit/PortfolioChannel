@@ -342,25 +342,27 @@ a:hover {
 
 /* 11. Homepage Two-Column Shell & Non-Scrollable Centered Layout */
 .home-shell {
-  display: grid;
-  grid-template-columns: 1fr;
-  height: 100dvh;
-  overflow: hidden;
-}
-
-.home-page-container {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 0;
-  padding-top: var(--space-3);
-  padding-bottom: var(--space-3);
+  height: 100dvh;
+  overflow: hidden;
+  padding: var(--space-3);
+}
+
+.home-page-container {
+  display: contents;
 }
 
 .home-page-container .site-header {
-  margin-bottom: var(--space-3);
-  padding-bottom: var(--space-3);
+  order: 1;
+  margin-bottom: var(--space-2);
+  padding-bottom: var(--space-2);
   border-bottom: none;
+}
+
+.home-page-container .site-nav {
+  justify-content: center;
 }
 
 .home-page-container .site-nav a[aria-current="page"],
@@ -368,25 +370,17 @@ a:hover {
   border-bottom-color: transparent;
 }
 
-.home-page-container .site-footer {
-  margin-top: var(--space-3);
-  padding-top: var(--space-3);
-  border-top: none;
-}
-
-.home-page-container .site-footer a {
-  text-decoration: none;
-}
-
 .home-main {
+  order: 2;
   margin: auto 0;
 }
 
 .home-figure {
+  order: 3;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0 var(--space-3) var(--space-3);
+  padding: var(--space-2) 0;
 }
 
 .home-figure img {
@@ -394,6 +388,17 @@ a:hover {
   width: auto;
   max-height: 26dvh;
   height: auto;
+}
+
+.home-page-container .site-footer {
+  order: 4;
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: none;
+}
+
+.home-page-container .site-footer a {
+  text-decoration: none;
 }
 
 /* 12. Responsive Rules (Desktop & Larger Screens)
@@ -420,18 +425,29 @@ a:hover {
 
 @media (min-width: 1024px) {
   .home-shell {
+    display: grid;
     grid-template-columns: minmax(0, calc(var(--max-width) + 8rem)) 1fr;
     height: 100dvh;
     overflow: hidden;
+    padding: 0;
     align-items: stretch;
   }
 
   .home-page-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
     padding-top: var(--space-5);
     padding-bottom: var(--space-5);
   }
 
+  .home-page-container .site-nav {
+    justify-content: flex-start;
+  }
+
   .home-figure {
+    order: initial;
     height: 100dvh;
     padding: var(--space-4);
     display: flex;
