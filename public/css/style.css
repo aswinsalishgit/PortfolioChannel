@@ -367,30 +367,70 @@ a:hover {
 
 .home-inline-nav {
   margin-top: var(--space-4);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
 }
 
-.home-inline-nav::-webkit-scrollbar {
+.nav-carousel {
+  max-width: 14rem;
+}
+
+.nav-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-carousel-track::-webkit-scrollbar {
   display: none;
 }
 
-.home-inline-nav .site-nav {
-  flex-wrap: nowrap;
-  gap: var(--space-4);
-  width: max-content;
-}
-
-.home-inline-nav .site-nav li {
-  flex: 0 0 auto;
+.nav-carousel-slide {
+  flex: 0 0 100%;
   scroll-snap-align: start;
 }
 
-.home-inline-nav .site-nav a[aria-current="page"],
-.home-inline-nav .site-nav a:hover {
-  border-bottom-color: transparent;
+.nav-carousel-slide a {
+  display: inline-block;
+  font-size: var(--text-base);
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.nav-carousel-slide a[aria-current="page"],
+.nav-carousel-slide a:hover {
+  color: var(--accent);
+}
+
+.nav-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.carousel-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.carousel-btn:hover {
+  color: var(--accent);
+}
+
+.carousel-indicator {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
 }
 
 .home-main {
