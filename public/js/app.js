@@ -39,11 +39,6 @@ function renderHeader() {
   const headerElement = document.getElementById("site-header");
   if (!headerElement) return;
 
-  const titleLink = document.createElement("a");
-  titleLink.href = "/";
-  titleLink.className = "site-title";
-  titleLink.textContent = "Aswin Salish";
-
   const nav = document.createElement("nav");
   nav.setAttribute("aria-label", "Primary navigation");
 
@@ -65,7 +60,6 @@ function renderHeader() {
   }
 
   nav.appendChild(navList);
-  headerElement.appendChild(titleLink);
   headerElement.appendChild(nav);
 }
 
