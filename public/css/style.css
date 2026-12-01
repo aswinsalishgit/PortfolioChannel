@@ -360,6 +360,20 @@ body:not(.home-body) main {
   overflow-y: auto;
   padding-right: var(--space-2);
   scrollbar-width: thin;
+  scrollbar-color: var(--border-subtle) transparent;
+}
+
+body:not(.home-body) main::-webkit-scrollbar {
+  width: 4px;
+}
+
+body:not(.home-body) main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body:not(.home-body) main::-webkit-scrollbar-thumb {
+  background-color: var(--border-subtle);
+  border-radius: 999px;
 }
 
 body:not(.home-body) .site-footer {

@@ -191,17 +191,14 @@ function initPageIndicatorAndScrollNav() {
 
   window.addEventListener("wheel", (event) => {
     if (navLocked || Math.abs(event.deltaY) < 25) return;
+    if (event.target instanceof Element && event.target.closest("main")) return;
+
     const currentIndex = getCurrentNavIndex();
     if (currentIndex === -1) return;
 
-    const main = document.querySelector("main");
-    const atTop = !main || main.scrollTop <= 2;
-    const atBottom =
-      !main || main.scrollTop + main.clientHeight >= main.scrollHeight - 2;
-
-    if (event.deltaY > 0 && atBottom && currentIndex < NAV_ITEMS.length - 1) {
+    if (event.deltaY > 0 && currentIndex < NAV_ITEMS.length - 1) {
       navigateSmoothly(NAV_ITEMS[currentIndex + 1].href, 1);
-    } else if (event.deltaY < 0 && atTop && currentIndex > 0) {
+    } else if (event.deltaY < 0 && currentIndex > 0) {
       navigateSmoothly(NAV_ITEMS[currentIndex - 1].href, -1);
     }
   }, { passive: true });
