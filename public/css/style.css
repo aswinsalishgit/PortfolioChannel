@@ -363,6 +363,7 @@ body:not(.home-body) {
 
 body:not(.home-body) main h1 {
   font-size: 1.5rem;
+  text-align: center;
 }
 
 body:not(.home-body) main h2 {
