@@ -100,12 +100,14 @@ function renderFooter() {
  * Navigates between separate pages smoothly without a full browser reload
  * by fetching the target HTML, swapping <main> and metadata, and updating history.
  */
-async function navigateSmoothly(href) {
-  document.body.classList.add("is-transitioning");
+async function navigateSmoothly(href, direction = 1) {
+  const outClass = direction >= 0 ? "is-transitioning-next" : "is-transitioning-prev";
+  const inClass = direction >= 0 ? "is-entering-next" : "is-entering-prev";
+  document.body.classList.add(outClass);
   try {
     const [res] = await Promise.all([
       fetch(href),
-      new Promise((r) => setTimeout(r, 200))
+      new Promise((r) => setTimeout(r, 220))
     ]);
     if (!res.ok) throw new Error("Page load failed");
 
@@ -119,13 +121,19 @@ async function navigateSmoothly(href) {
     if (!nextMain || !currentMain) throw new Error("Missing main");
 
     document.title = doc.title;
-    document.body.className = doc.body.className;
+    document.body.className = `${doc.body.className} ${inClass}`.trim();
     if (nextContainer && currentContainer) {
       currentContainer.className = nextContainer.className;
     }
     currentMain.replaceWith(nextMain);
     window.history.pushState({}, "", href);
     window.scrollTo(0, 0);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.body.classList.remove(inClass);
+      });
+    });
 
     // Re-run header active state, page indicator, and any page-specific scripts
     const header = document.getElementById("site-header");
@@ -147,9 +155,8 @@ async function navigateSmoothly(href) {
       }
     }
   } catch {
+    document.body.classList.remove(outClass, inClass);
     window.location.href = href;
-  } finally {
-    document.body.classList.remove("is-transitioning");
   }
 }
 
