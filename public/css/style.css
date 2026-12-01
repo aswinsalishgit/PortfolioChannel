@@ -335,31 +335,9 @@ a:hover {
   text-decoration: none;
 }
 
-/* Fixed non-scrollable pages (Resume & Contact) and smooth page transition */
-.fixed-page {
-  height: 100dvh;
-  overflow: hidden;
-}
-
-.fixed-page-container {
-  height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+/* Extra bottom breathing room for the page progress indicator */
+.page-container {
   padding-bottom: var(--space-6);
-}
-
-.fixed-page-container .site-header {
-  margin-bottom: var(--space-3);
-}
-
-.fixed-page-container main {
-  margin: auto 0;
-}
-
-.fixed-page-container .site-footer {
-  margin-top: var(--space-3);
-  padding-top: var(--space-2);
 }
 
 @view-transition {
