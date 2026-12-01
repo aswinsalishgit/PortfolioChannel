@@ -163,6 +163,7 @@ function initHomeCarousel() {
 
   const slideTwo = track.children[1];
   let wheelLocked = false;
+  let isAnimating = false;
 
   function setActiveDot(index) {
     dots.forEach((dot, i) => {
@@ -183,6 +184,7 @@ function initHomeCarousel() {
 
     const duration = 750;
     const startTime = performance.now();
+    isAnimating = true;
     track.style.scrollSnapType = "none";
     track.style.scrollBehavior = "auto";
     setActiveDot(index);
@@ -200,6 +202,7 @@ function initHomeCarousel() {
       if (progress < 1) {
         requestAnimationFrame(step);
       } else {
+        isAnimating = false;
         track.style.scrollSnapType = "";
         track.style.scrollBehavior = "";
       }
@@ -215,6 +218,7 @@ function initHomeCarousel() {
   }
 
   track.addEventListener("scroll", () => {
+    if (isAnimating) return;
     const index = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
     setActiveDot(index);
   });
