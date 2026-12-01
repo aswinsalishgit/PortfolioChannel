@@ -367,28 +367,29 @@ a:hover {
 }
 
 main {
-  transition: opacity 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.is-transitioning-next main {
   opacity: 0;
-  transform: translateX(-32px);
+  transform: translateX(-40px);
 }
 
 body.is-transitioning-prev main {
   opacity: 0;
-  transform: translateX(32px);
+  transform: translateX(40px);
 }
 
 body.is-entering-next main {
   opacity: 0;
-  transform: translateX(32px);
+  transform: translateX(40px);
   transition: none;
 }
 
 body.is-entering-prev main {
   opacity: 0;
-  transform: translateX(-32px);
+  transform: translateX(-40px);
   transition: none;
 }
 
