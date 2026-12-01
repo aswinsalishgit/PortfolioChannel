@@ -158,27 +158,54 @@ document.addEventListener("DOMContentLoaded", () => {
  */
 function initHomeCarousel() {
   const track = document.getElementById("home-carousel");
-  const slides = Array.from(document.querySelectorAll(".home-slide"));
   const dots = Array.from(document.querySelectorAll(".carousel-dot"));
-  if (!track || slides.length === 0 || dots.length === 0) return;
+  if (!track || dots.length === 0) return;
 
-  let currentIndex = 0;
+  const slideTwo = track.children[1];
   let wheelLocked = false;
-  let touchStartX = 0;
 
-  function goToSlide(index) {
-    const nextIndex = Math.max(0, Math.min(slides.length - 1, index));
-    currentIndex = nextIndex;
-
-    slides.forEach((slide, i) => {
-      slide.classList.toggle("is-active", i === nextIndex);
-    });
-
+  function setActiveDot(index) {
     dots.forEach((dot, i) => {
-      const active = i === nextIndex;
+      const active = i === index;
       dot.classList.toggle("is-active", active);
       dot.setAttribute("aria-current", active ? "true" : "false");
     });
+  }
+
+  function goToSlide(index) {
+    const targetLeft = index * track.clientWidth;
+    const startLeft = track.scrollLeft;
+    const distance = targetLeft - startLeft;
+    if (Math.abs(distance) < 1) {
+      setActiveDot(index);
+      return;
+    }
+
+    const duration = 750;
+    const startTime = performance.now();
+    track.style.scrollSnapType = "none";
+    track.style.scrollBehavior = "auto";
+    setActiveDot(index);
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // Smooth ease-in-out cubic curve
+      const eased = progress < 0.5
+        ? 4 * progress * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+      track.scrollLeft = startLeft + distance * eased;
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        track.style.scrollSnapType = "";
+        track.style.scrollBehavior = "";
+      }
+    }
+
+    requestAnimationFrame(step);
   }
 
   for (const dot of dots) {
@@ -187,31 +214,28 @@ function initHomeCarousel() {
     });
   }
 
-  // Desktop mouse-wheel / trackpad support
-  window.addEventListener("wheel", (event) => {
+  track.addEventListener("scroll", () => {
+    const index = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+    setActiveDot(index);
+  });
+
+  // Desktop mouse-wheel support for sliding between Page 1 and Page 2
+  track.addEventListener("wheel", (event) => {
     if (wheelLocked) return;
+    const currentIndex = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
     const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
     if (Math.abs(delta) < 12) return;
 
     if (delta > 0 && currentIndex === 0) {
+      event.preventDefault();
       wheelLocked = true;
       goToSlide(1);
-      setTimeout(() => { wheelLocked = false; }, 450);
-    } else if (delta < 0 && currentIndex === 1) {
+      setTimeout(() => { wheelLocked = false; }, 800);
+    } else if (delta < 0 && currentIndex === 1 && (!slideTwo || slideTwo.scrollTop <= 2)) {
+      event.preventDefault();
       wheelLocked = true;
       goToSlide(0);
-      setTimeout(() => { wheelLocked = false; }, 450);
+      setTimeout(() => { wheelLocked = false; }, 800);
     }
-  }, { passive: true });
-
-  // Mobile touch-swipe support
-  track.addEventListener("touchstart", (event) => {
-    touchStartX = event.touches[0].clientX;
-  }, { passive: true });
-
-  track.addEventListener("touchend", (event) => {
-    const diff = touchStartX - event.changedTouches[0].clientX;
-    if (diff > 40 && currentIndex === 0) goToSlide(1);
-    else if (diff < -40 && currentIndex === 1) goToSlide(0);
-  }, { passive: true });
+  }, { passive: false });
 }

@@ -346,34 +346,37 @@ a:hover {
 }
 
 .home-carousel {
-  position: relative;
+  display: flex;
   width: 100vw;
   height: 100dvh;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.home-carousel::-webkit-scrollbar {
+  display: none;
 }
 
 .home-slide {
-  position: absolute;
-  inset: 0;
-  width: 100%;
+  flex: 0 0 100vw;
+  width: 100vw;
   height: 100dvh;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 420ms ease, transform 420ms ease;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
 }
 
-.home-slide[data-index="0"] {
-  transform: translateX(-28px);
+.home-slide-archive {
+  overflow-y: auto;
+  padding-bottom: var(--space-6);
 }
 
-.home-slide[data-index="1"] {
-  transform: translateX(28px);
-}
-
-.home-slide.is-active {
-  opacity: 1;
-  transform: translateX(0);
-  pointer-events: auto;
+.home-slide-archive .section:first-child {
+  margin-top: 0;
 }
 
 .carousel-dots {
@@ -469,7 +472,12 @@ a:hover {
 
 @media (min-width: 1024px) {
   .home-carousel {
-    width: calc(100vw - clamp(240px, 26vw, 400px));
+    width: calc(100vw - clamp(260px, 28vw, 420px));
+  }
+
+  .home-slide {
+    flex: 0 0 100%;
+    width: 100%;
   }
 
   .home-slide-inner {
