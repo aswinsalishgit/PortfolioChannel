@@ -13,19 +13,7 @@ const NAV_ITEMS = [
 ];
 
 const pageCache = new Map();
-window.__pcDataCache = window.__pcDataCache || new Map();
 let navLocked = false;
-
-window.fetchPublicData = async function fetchPublicData(type) {
-  if (window.__pcDataCache.has(type)) {
-    return window.__pcDataCache.get(type);
-  }
-  const res = await fetch(`/api/public?type=${encodeURIComponent(type)}`);
-  if (!res.ok) throw new Error(`Could not load ${type}`);
-  const data = await res.json();
-  window.__pcDataCache.set(type, data);
-  return data;
-};
 
 function isCurrentPage(href) {
   const currentPath = window.location.pathname.replace(/\.html$/, "") || "/";
@@ -219,9 +207,6 @@ function initPageIndicatorAndScrollNav() {
 
   for (const item of NAV_ITEMS) {
     fetchPageHtml(item.href).catch(() => {});
-  }
-  for (const type of ["site", "projects", "writing"]) {
-    window.fetchPublicData(type).catch(() => {});
   }
 }
 

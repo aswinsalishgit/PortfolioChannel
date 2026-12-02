@@ -10,9 +10,9 @@
  * How it works: Uses fetch() and String.prototype.localeCompare() on YYYY-MM-DD dates.
  */
 async function fetchPublishedArticles() {
-  const articles = window.fetchPublicData
-    ? await window.fetchPublicData("writing")
-    : await (await fetch("/api/public?type=writing")).json();
+  const response = await fetch("/data/writing.json");
+  if (!response.ok) throw new Error("Could not load writing data.");
+  const articles = await response.json();
   return articles
     .filter((article) => article.publicationStatus === "published")
     .sort((a, b) => b.date.localeCompare(a.date));
